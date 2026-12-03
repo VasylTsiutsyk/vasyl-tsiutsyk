@@ -9,6 +9,8 @@
 <script setup>
 import { useStatsStore } from '~/stores/stats';
 
+const MESSAGE_DISPLAY_DURATION_MS = 100;
+
 const statsStore = useStatsStore();
 const isVisible = ref(true);
 
@@ -30,28 +32,26 @@ const messages = computed(() => [
 
 const currentMessageIndex = ref(0);
 const currentText = computed(() => messages.value[currentMessageIndex.value]);
-let interval;
+let messageTimeout;
 
-function startTextCycle() {
-  interval = setInterval(() => {
-    currentMessageIndex.value = (currentMessageIndex.value + 1) % messages.value.length;
-  }, 150);
-}
+function showNextMessage() {
+  messageTimeout = setTimeout(() => {
+    if (currentMessageIndex.value === messages.value.length - 1) {
+      isVisible.value = false;
+      return;
+    }
 
-function hidePreloader() {
-  setTimeout(() => {
-    isVisible.value = false;
-    clearInterval(interval);
-  }, 1000);
+    currentMessageIndex.value += 1;
+    showNextMessage();
+  }, MESSAGE_DISPLAY_DURATION_MS);
 }
 
 onMounted(() => {
-  startTextCycle();
-  hidePreloader();
+  showNextMessage();
 });
 
 onUnmounted(() => {
-  clearInterval(interval);
+  clearTimeout(messageTimeout);
 });
 </script>
 

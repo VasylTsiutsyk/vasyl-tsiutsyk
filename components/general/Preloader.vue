@@ -7,32 +7,34 @@
 </template>
 
 <script setup>
+import { useStatsStore } from '~/stores/stats';
+
+const statsStore = useStatsStore();
 const isVisible = ref(true);
 
-const messages = [
+const messages = computed(() => [
   'Frontend Developer',
-  '5+ years',
-  'HTML5/CSS/SCSS/SASS',
-  'Tailwind & Bootstrap',
+  `${statsStore.yearsOfExperience}+ years`,
+  'HTML5/CSS/SCSS/SASS/LESS',
+  'TailwindCSS & Bootstrap',
   'JS/ES6+',
-  'Vue 2/3, Nuxt 2/3',
+  'Vue 2/3, Nuxt 2/3/4',
+  'Options API, Composition API',
   'CSS/JS Animations',
   'Lenis & GSAP Effects',
   'Swiper & Fancybox',
   'Creativity & Precision',
   'Problem Solver',
   'Party Maker',
-];
+]);
 
-const currentText = ref(messages[0]);
+const currentMessageIndex = ref(0);
+const currentText = computed(() => messages.value[currentMessageIndex.value]);
 let interval;
 
 function startTextCycle() {
-  let index = 0;
-
   interval = setInterval(() => {
-    index = (index + 1) % messages.length;
-    currentText.value = messages[index];
+    currentMessageIndex.value = (currentMessageIndex.value + 1) % messages.value.length;
   }, 150);
 }
 

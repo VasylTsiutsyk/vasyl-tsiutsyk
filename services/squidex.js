@@ -12,6 +12,10 @@ function constructImageUrl(imgId) {
 }
 
 async function getSquidexToken() {
+  if (!clientId || !clientSecret || !appName) {
+    throw new Error('Squidex configuration is missing. Set SQUIDEX_CLIENT_ID, SQUIDEX_CLIENT_SECRET, and SQUIDEX_APP_NAME.');
+  }
+
   try {
     const authUrl = `${squidexBaseUrl}/identity-server/connect/token`;
     const authData = new URLSearchParams({
@@ -27,8 +31,11 @@ async function getSquidexToken() {
 
     return response.data.access_token;
   } catch (error) {
-    console.error('Failed to fetch Squidex token:', error);
-    throw new Error('Authentication failed');
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      throw new Error('Squidex rejected the client credentials (401). Check SQUIDEX_CLIENT_ID and SQUIDEX_CLIENT_SECRET.');
+    }
+
+    throw new Error('Failed to fetch a Squidex token.');
   }
 }
 
@@ -40,8 +47,9 @@ function unwrapIvFields(data) {
 }
 
 export async function fetchSquidexData(endpoint) {
+  const token = await getSquidexToken();
+
   try {
-    const token = await getSquidexToken();
     const response = await axios.get(`${squidexApiBase}/${endpoint}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -56,7 +64,10 @@ export async function fetchSquidexData(endpoint) {
       return item;
     });
   } catch (error) {
-    console.error('Failed to fetch Squidex data:', error);
-    throw new Error('Data fetching failed');
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      throw new Error('Squidex rejected the access token (401). Check the client permissions.');
+    }
+
+    throw new Error(`Failed to fetch Squidex ${endpoint} data.`);
   }
 }

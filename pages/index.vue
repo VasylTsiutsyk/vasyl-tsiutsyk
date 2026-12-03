@@ -53,34 +53,24 @@ definePageMeta({
   layout: 'default',
 });
 
-const { data: projects } = await useAsyncData('projects', () => fetchSquidexData('projects'));
+const { data: projects } = await useAsyncData('projects', () => fetchSquidexData('projects'), {
+  default: () => [],
+});
 
 const sortedProjects = computed(() => {
-  return (
-    projects.value?.sort((a, b) => {
-      const aPriority = typeof a.data.priority === 'number' ? a.data.priority : Infinity;
-      const bPriority = typeof b.data.priority === 'number' ? b.data.priority : Infinity;
+  return [...projects.value].sort((a, b) => {
+    const aPriority = typeof a.data?.priority === 'number' ? a.data.priority : Infinity;
+    const bPriority = typeof b.data?.priority === 'number' ? b.data.priority : Infinity;
 
-      return aPriority - bPriority;
-    }) || []
-  );
+    return aPriority - bPriority;
+  });
 });
 
-const tailwindProjects = computed(() => {
-  return projects.value.filter((p) => p.data.type.includes('tailwindcss')) || [];
-});
+const projectsByType = (type) => computed(() => projects.value.filter((project) => project.data?.type?.includes(type)));
 
-const onlineStoresProjects = computed(() => {
-  return projects.value.filter((p) => p.data.type.includes('store')) || [];
-});
-
-const landingsProjects = computed(() => {
-  return projects.value.filter((p) => p.data.type.includes('landing')) || [];
-});
-
-const bettingProjects = computed(() => {
-  return projects.value.filter((p) => p.data.type.includes('betting')) || [];
-});
+const tailwindProjects = projectsByType('tailwindcss');
+const onlineStoresProjects = projectsByType('store');
+const landingsProjects = projectsByType('landing');
 
 // Used Techs
 const usedTechs = [

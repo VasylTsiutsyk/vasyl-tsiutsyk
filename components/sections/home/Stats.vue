@@ -3,7 +3,7 @@
     <div class="section-stats__container container">
       <div class="section-stats__wrap">
         <ul class="section-stats__row">
-          <li v-for="(stat, statIndex) in statsData" :key="statIndex" class="section-stats__col">
+          <li v-for="stat in statsStore.statistics" :key="stat.id" class="section-stats__col">
             <StatsCard :value="stat.value" :label="stat.label" />
           </li>
         </ul>
@@ -13,14 +13,11 @@
 </template>
 
 <script setup>
-import { STATS_DATA } from '~/constants/stats-data';
+import { useStatsStore } from '~/stores/stats';
 
 import StatsCard from '~/components/general/StatsCard.vue';
 
-const statsData = Object.values(STATS_DATA).map(({ num, label }) => ({
-  value: num,
-  label,
-}));
+const statsStore = useStatsStore();
 </script>
 
 <style lang="scss">

@@ -79,7 +79,6 @@ function navigateToProject() {
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    -webkit-filter: grayscale(80%);
     filter: grayscale(80%);
     transition: filter var(--transition-duration-primary);
   }
@@ -91,25 +90,28 @@ function navigateToProject() {
     top: 0;
     width: 100%;
     height: 100%;
-    padding: 0.75rem;
+    padding: var(--space-3);
     background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(var(--space-1));
     visibility: hidden;
     opacity: 0;
-    transition: visibility var(--transition-duration-primary), opacity var(--transition-duration-primary);
+    transition:
+      visibility var(--transition-duration-primary),
+      opacity var(--transition-duration-primary);
   }
 
   &__title {
-    font-size: rem(18);
+    font-size: var(--text-lg);
 
     &:not(:last-child) {
-      margin-block-end: rem(12);
+      margin-block-end: var(--space-3);
     }
   }
 
   &__techs {
     list-style: disc outside;
-    padding-inline-start: 1rem;
-    font-size: 0.875rem;
+    padding-inline-start: var(--space-4);
+    font-size: var(--text-sm);
   }
 }
 </style>

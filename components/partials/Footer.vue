@@ -3,12 +3,20 @@
     <div class="footer__container container">
       <div class="footer__wrap">
         <div class="footer__row">
-          <small class="footer__copyright">Handcrafted by me ©2024</small>
+          <small class="footer__copyright">Handcrafted by me ©{{ currentYear }}</small>
         </div>
       </div>
     </div>
   </footer>
 </template>
+
+<script setup>
+const currentYear = useState('copyrightYear', () => new Date().getFullYear());
+
+onMounted(() => {
+  currentYear.value = new Date().getFullYear();
+});
+</script>
 
 <style lang="scss">
 @use 'assets/styles/base/functions' as *;

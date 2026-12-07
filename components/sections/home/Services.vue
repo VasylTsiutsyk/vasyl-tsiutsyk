@@ -1,36 +1,63 @@
 <template>
-  <section id="services" class="services" aria-labelledby="services-title">
-    <div class="services__container container">
-      <div class="services__wrap">
-        <p class="services__eyebrow eyebrow">What I can help with</p>
-        <h2 id="services-title" class="services__title">Frontend support for your projects</h2>
+  <section id="services" class="section-services" aria-labelledby="services-title">
+    <div class="section-services__container container">
+      <div class="section-services__wrap">
+        <p class="section-services__eyebrow eyebrow">What I can help with</p>
 
-        <div class="services__grid">
-          <article class="services__card">
-            <span class="services__number" aria-hidden="true">01</span>
-            <h3 class="services__card-title">Semantic HTML & CSS</h3>
-            <p class="services__description">Responsive, accessible pages and components built from designs.</p>
-          </article>
-          <article class="services__card">
-            <span class="services__number" aria-hidden="true">02</span>
-            <h3 class="services__card-title">Vue and Nuxt</h3>
-            <p class="services__description">Application interfaces and reusable components for Vue and Nuxt projects.</p>
-          </article>
-          <article class="services__card">
-            <span class="services__number" aria-hidden="true">03</span>
-            <h3 class="services__card-title">Team collaboration</h3>
-            <p class="services__description">Remote frontend support for an agency or product team's existing workflow.</p>
-          </article>
+        <h2 id="services-title" class="section-services__title">Frontend support for your projects</h2>
+
+        <div class="section-services__grid">
+          <ServiceCard
+            v-for="card in serviceCards"
+            :key="card.number"
+            :number="card.number"
+            :title="card.title"
+            :description="card.description"
+          />
+        </div>
+
+        <div class="section-services__collaboration">
+          <h3 class="section-services__collaboration-title">Ways to work together</h3>
+
+          <div class="section-services__collaboration-copy">
+            <p>I'm open to full-time and part-time roles, standalone projects, and joining an existing team.</p>
+            <p>I work from Figma and Adobe XD designs to build responsive, accessible frontend interfaces.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </template>
 
+<script setup lang="ts">
+import ServiceCard from '~/components/general/ServiceCard.vue';
+
+const serviceCards = [
+  {
+    number: '01',
+    title: 'Semantic HTML & CSS',
+    description: 'Responsive, accessible pages and components built from designs.',
+  },
+  {
+    number: '02',
+    title: 'Vue and Nuxt',
+    description: 'Application interfaces and reusable components for Vue and Nuxt projects.',
+  },
+  {
+    number: '03',
+    title: 'Team collaboration',
+    description: "Remote frontend support for an agency or product team's existing workflow.",
+  },
+] as const;
+</script>
+
 <style lang="scss" scoped>
 @use '@/assets/styles/base/mixins' as *;
 
-.services {
+.section-services {
+  position: relative;
+  overflow: hidden;
+
   &__wrap {
     padding-block: clamp(3.5rem, 6vw, 6rem);
   }
@@ -49,18 +76,34 @@
     }
   }
 
-  &__card {
-    border: 1px solid var(--color-gray-blur);
-    padding: clamp(var(--space-5), 3vw, var(--space-8));
+  &__collaboration {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-6);
+    border-top: 1px solid var(--color-gray-blur);
+    padding-block-start: var(--space-8);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-12);
+    }
+
+    @include respond-below(sm) {
+      grid-template-columns: 1fr;
+    }
   }
 
-  &__number,
-  &__description {
-    color: var(--color-gray);
+  &__collaboration-title {
+    font-size: clamp(var(--text-2xl), 3vw, 2rem);
   }
 
-  &__card-title {
-    margin-block: var(--space-8) var(--space-3);
+  &__collaboration-copy {
+    max-width: 42rem;
+    font-size: var(--text-lg);
+    color: var(--color-fg-muted);
+
+    > p:not(:last-child) {
+      margin-block-end: var(--space-4);
+    }
   }
 }
 </style>

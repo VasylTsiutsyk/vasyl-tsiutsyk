@@ -1,20 +1,20 @@
 <template>
-  <section id="work" class="projects" aria-labelledby="work-title">
-    <div class="projects__container container">
-      <div class="projects__wrap">
-        <p class="projects__eyebrow eyebrow">Portfolio</p>
+  <section id="work" class="section-projects" aria-labelledby="work-title">
+    <div class="section-projects__container container">
+      <div class="section-projects__wrap">
+        <p class="section-projects__eyebrow eyebrow">Portfolio</p>
 
-        <h2 id="work-title" class="projects__title">Selected work</h2>
+        <h2 id="work-title" class="section-projects__title">Selected work</h2>
 
-        <p class="projects__intro">A selection of websites and interfaces I have worked on.</p>
+        <p class="section-projects__intro">A selection of websites and interfaces I have worked on.</p>
 
-        <ul v-if="projects.length" id="project-list" class="projects__grid">
-          <li v-for="project in visibleProjects" :key="project.id" class="projects__item">
+        <ul v-if="projects.length" id="project-list" class="section-projects__grid">
+          <li v-for="project in visibleProjects" :key="project.id" class="section-projects__item">
             <ProjectCard :project="project" />
           </li>
         </ul>
 
-        <p v-else class="projects__empty" role="status">
+        <p v-else class="section-projects__empty" role="status">
           Project examples are temporarily unavailable. Please get in touch for relevant work.
         </p>
 
@@ -23,7 +23,7 @@
           type="button"
           aria-controls="project-list"
           :aria-expanded="showAll"
-          class="projects__more action-link"
+          class="section-projects__more action-link"
           @click="showAll = !showAll"
         >
           {{ showAll ? 'Show selected work' : `View all ${projects.length} projects` }}
@@ -46,7 +46,10 @@ const visibleProjects = computed(() => (showAll.value ? props.projects : props.p
 <style lang="scss" scoped>
 @use '@/assets/styles/base/mixins' as *;
 
-.projects {
+.section-projects {
+  position: relative;
+  overflow: hidden;
+
   &__wrap {
     padding-block: clamp(3.5rem, 6vw, 6rem);
   }
@@ -77,8 +80,6 @@ const visibleProjects = computed(() => (showAll.value ? props.projects : props.p
   }
 
   &__more {
-    cursor: pointer;
-
     &:not(:first-child) {
       margin-block-start: var(--space-8);
     }

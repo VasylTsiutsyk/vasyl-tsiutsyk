@@ -30,10 +30,20 @@
 
           <li class="section-about__item">
             <div class="section-about__period">
+              <time datetime="2023-12">Dec 2023</time> — <time datetime="2024-05">May 2024</time>
+            </div>
+            <div class="section-about__details">
+              <h3 class="section-about__company">DOPOMOGA</h3>
+              <p class="section-about__role">Charity project · Vue 3, Nuxt 3</p>
+            </div>
+          </li>
+
+          <li class="section-about__item">
+            <div class="section-about__period">
               <time datetime="2021-05">May 2021</time> — <time datetime="2023-09">Sep 2023</time>
             </div>
             <div class="section-about__details">
-              <h3 class="section-about__company">Dedicated Lab</h3>
+              <h3 class="section-about__company">DEDICATED LAB</h3>
               <p class="section-about__role">HTML coder / Frontend Developer · Vue 2</p>
             </div>
           </li>

@@ -1,5 +1,5 @@
 <template>
-  <section class="hero" aria-labelledby="hero-title">
+  <section id="top" class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
       <p class="eyebrow">Vasyl Tsiutsyk · Frontend developer</p>
       <h1 id="hero-title">Frontend development for agencies and product teams</h1>

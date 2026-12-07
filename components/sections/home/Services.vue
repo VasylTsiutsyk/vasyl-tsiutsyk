@@ -6,8 +6,8 @@
       <div class="services-grid">
         <article>
           <span aria-hidden="true">01</span>
-          <h3>Design to HTML</h3>
-          <p>Responsive pages and components built with semantic HTML, CSS, and JavaScript.</p>
+          <h3>Semantic HTML & CSS</h3>
+          <p>Responsive, accessible pages and components built from designs.</p>
         </article>
         <article>
           <span aria-hidden="true">02</span>

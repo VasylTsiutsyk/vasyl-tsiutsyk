@@ -4,16 +4,16 @@
       <p class="eyebrow">Vasyl Tsiutsyk · Frontend developer</p>
       <h1 id="hero-title">Frontend development for agencies and product teams</h1>
       <p class="hero__lead">
-        I turn designs into responsive websites and build interfaces with Vue and Nuxt.
-        Available for remote collaboration with design studios, agencies, and companies.
+        I specialize in professional, responsive, accessible, and semantic HTML/CSS implementation.
+        I also build frontend interfaces with Vue and Nuxt for agencies and companies.
       </p>
       <div class="hero__actions">
         <a class="action-link action-link--primary" href="#contact">Discuss a project</a>
         <a class="action-link" href="#work">View selected work</a>
       </div>
       <ul class="hero__capabilities" aria-label="Areas of work">
-        <li>HTML / CSS implementation</li>
-        <li>Vue / Nuxt interfaces</li>
+        <li>Accessible HTML / CSS</li>
+        <li>Vue / Nuxt frontend</li>
         <li>Responsive layouts</li>
       </ul>
     </div>

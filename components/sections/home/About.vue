@@ -4,7 +4,7 @@
       <p class="eyebrow">About</p>
       <h2 id="about-title">Experience</h2>
       <p class="section-intro">
-        I build responsive HTML/CSS layouts and Vue/Nuxt interfaces for companies and agencies.
+        I focus on responsive, accessible, semantic HTML/CSS implementation and Vue/Nuxt frontend development.
         Since September 2020, I have also worked independently with selected clients alongside my team roles.
       </p>
 

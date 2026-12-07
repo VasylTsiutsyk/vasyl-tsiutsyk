@@ -1,6 +1,7 @@
 <template>
   <div class="wrapper">
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <AppPreloader />
     <AppHeader />
     <slot />
     <AppFooter />
@@ -9,6 +10,7 @@
 
 <script setup lang="ts">
 import 'lenis/dist/lenis.css';
+import AppPreloader from '~/components/general/Preloader.vue';
 import AppHeader from '~/components/partials/Header.vue';
 import AppFooter from '~/components/partials/Footer.vue';
 

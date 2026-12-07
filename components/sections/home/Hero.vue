@@ -29,27 +29,36 @@ import { gsap } from 'gsap';
 
 const heading = 'Frontend for agencies & product teams';
 const headingWords = heading.split(' ').map((word) => [...word]);
+const introComplete = useState<boolean>('portfolio-intro-complete', () => false);
 const titleRef = ref<HTMLElement | null>(null);
 let animationMedia: ReturnType<typeof gsap.matchMedia> | undefined;
+let stopIntroWatch: ReturnType<typeof watch> | undefined;
 
 onMounted(() => {
-  animationMedia = gsap.matchMedia();
-  animationMedia.add('(prefers-reduced-motion: no-preference)', () => {
-    const letters = titleRef.value?.querySelectorAll<HTMLElement>('.hero__letter');
-    if (!letters?.length) return;
+  stopIntroWatch = watch(introComplete, (isComplete) => {
+    if (!isComplete || animationMedia) return;
 
-    gsap.from(letters, {
-      yPercent: 110,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.03,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+    animationMedia = gsap.matchMedia();
+    animationMedia.add('(prefers-reduced-motion: no-preference)', () => {
+      const letters = titleRef.value?.querySelectorAll<HTMLElement>('.hero__letter');
+      if (!letters?.length) return;
+
+      gsap.from(letters, {
+        yPercent: 110,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.03,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
     });
-  });
+  }, { immediate: true });
 });
 
-onUnmounted(() => animationMedia?.revert());
+onUnmounted(() => {
+  stopIntroWatch?.();
+  animationMedia?.revert();
+});
 </script>
 
 <style lang="scss">

@@ -1,55 +1,37 @@
 <template>
-  <section class="section-stats" aria-label="My Personal Statistics">
-    <div class="section-stats__container container">
-      <div class="section-stats__wrap">
-        <ul class="section-stats__row">
-          <li v-for="stat in statsStore.statistics" :key="stat.id" class="section-stats__col">
-            <StatsCard :value="stat.value" :label="stat.label" />
-          </li>
-        </ul>
-      </div>
+  <section class="portfolio-section stats-section" aria-label="Experience at a glance">
+    <div class="container">
+      <ul class="stats-section__grid">
+        <li v-for="stat in statistics" :key="stat.label">
+          <strong>{{ stat.value }}+</strong>
+          <span>{{ stat.label }}</span>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
-<script setup>
-import { useStatsStore } from '~/stores/stats';
+<script setup lang="ts">
+import { CAREER_START_DATE, COMPLETED_PROJECTS, SATISFIED_CLIENTS } from '~/constants/stats';
 
-import StatsCard from '~/components/general/StatsCard.vue';
-
-const statsStore = useStatsStore();
+const today = new Date();
+const anniversaryPassed = today.getMonth() + 1 > CAREER_START_DATE.month
+  || (today.getMonth() + 1 === CAREER_START_DATE.month && today.getDate() >= CAREER_START_DATE.day);
+const experienceYears = today.getFullYear() - CAREER_START_DATE.year - Number(!anniversaryPassed);
+const statistics = [
+  { value: experienceYears, label: 'years of experience' },
+  { value: COMPLETED_PROJECTS, label: 'projects completed' },
+  { value: SATISFIED_CLIENTS, label: 'clients worked with' },
+];
 </script>
 
 <style lang="scss">
-@use 'assets/styles/base/functions' as *;
-@use 'assets/styles/base/mixins' as *;
-
-.section-stats {
-  --section-py: #{fluid(80, 64)};
-
-  &__wrap {
-    padding-block: var(--section-py);
-  }
-
-  &__row {
-    --col-width: 50%;
-    --col-gap: 2rem;
-
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: var(--col-gap);
-    margin-inline: calc(var(--col-gap) / 2 * -1);
-
-    @include respond-above(sm) {
-      --col-width: 33.33%;
-    }
-  }
-
-  &__col {
-    flex: 0 0 var(--col-width);
-    max-width: var(--col-width);
-    padding-inline: calc(var(--col-gap) / 2);
-  }
+.stats-section {
+  border-block: 1px solid var(--color-gray-blur);
+  &__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  li { display: flex; flex-direction: column; gap: 0.5rem; }
+  strong { font-family: var(--display-font-family); font-size: clamp(3rem, 7vw, 6rem); font-weight: 400; line-height: 1; }
+  span { color: var(--color-gray); }
+  @media (max-width: 37.5rem) { &__grid { grid-template-columns: 1fr; } }
 }
 </style>

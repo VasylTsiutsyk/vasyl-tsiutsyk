@@ -1,81 +1,29 @@
 # Vasyl Tsiutsyk Portfolio
 
-## Squidex projects
+Nuxt portfolio aimed at agencies, design studios, and product teams looking for HTML/CSS and Vue/Nuxt frontend development.
 
-Copy `.env.example` to `.env` and set `SQUIDEX_CLIENT_ID`, `SQUIDEX_CLIENT_SECRET`, and `SQUIDEX_APP_NAME` to the credentials for your Squidex app. A 401 from the token endpoint means Squidex rejected the client ID or secret. The homepage still renders, but its project sections need a successful Squidex request.
+## Local development
 
-The GitHub Pages workflow reads the same three values from repository Actions secrets when generating the static site.
-
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
-
-## Setup
-
-Make sure to install dependencies:
+Requires Node 20. Copy `.env.example` to `.env` and provide the three Squidex values. Then run:
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+npm ci
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+The site is built for GitHub Pages under `/vasyl-tsiutsyk/`. `npm run generate` creates the static site in `.output/public`. The deployment workflow supplies the same Squidex values through GitHub Actions secrets.
 
-Build the application for production:
+## Portfolio content
 
-```bash
-# npm
-npm run build
+Projects are loaded server-side from Squidex during static generation. The homepage displays the six lowest `priority` values first and offers a button to reveal all projects. Each CMS project can provide:
 
-# pnpm
-pnpm build
+| Field | Purpose |
+| --- | --- |
+| `title`, `img`, `link`, `technologies`, `priority` | Existing project card data |
+| `summary` | One sentence describing the project and task |
+| `role` | What Vasyl personally implemented |
+| `outcome` | A verified result or deliverable |
 
-# yarn
-yarn build
+The last three fields are optional. Add them to the Squidex schema and fill them for selected projects to turn the cards into short case studies. Do not add outcomes that cannot be verified. The server API accepts only HTTP and HTTPS project links.
 
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The build fails if Squidex is unavailable so a deployment cannot silently replace the portfolio with an empty project section. Contact text and claims on the homepage should be reviewed whenever availability or services change.

@@ -1,14 +1,11 @@
 <template>
   <div class="wrapper">
-    <AppPreloader />
-
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
-
     <AppFooter />
   </div>
 </template>
 
-<script setup>
-import AppPreloader from '~/components/general/Preloader.vue';
+<script setup lang="ts">
 import AppFooter from '~/components/partials/Footer.vue';
 </script>

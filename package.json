@@ -14,14 +14,7 @@
     "deploy": "nuxt generate && touch dist/.nojekyll && gh-pages -d dist"
   },
   "dependencies": {
-    "@pinia/nuxt": "^0.9.0",
-    "@studio-freight/lenis": "^1.0.42",
-    "axios": "^1.7.7",
-    "gsap": "^3.12.5",
     "nuxt": "^3.13.2",
-    "nuxt-aos": "^1.2.5",
-    "pinia": "^2.3.1",
-    "swiper": "^11.1.15",
     "vue": "latest",
     "vue-router": "latest"
   },

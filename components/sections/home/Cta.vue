@@ -9,7 +9,12 @@
         <p class="section-cta__intro">Tell me about the scope, timeline, and the team you are working with.</p>
 
         <div class="section-cta__actions">
-          <a :href="SOCIAL_LINKS.telegram" target="_blank" rel="noopener noreferrer" class="action-link action-link--primary">
+          <a
+            :href="SOCIAL_LINKS.telegram"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-link action-link--primary"
+          >
             <span>Message me on Telegram</span>
             <span class="sr-only">(opens in a new tab)</span>
           </a>
@@ -88,6 +93,7 @@ import { SOCIAL_LINKS } from '~/constants/social';
     > a {
       text-decoration: underline;
       text-underline-offset: 0.2em;
+      color: var(--color-fg);
 
       @include hover {
         text-decoration: none;

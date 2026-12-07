@@ -25,17 +25,29 @@ const isVisible = ref(true);
 const currentMessageIndex = ref(0);
 let messageTimeout: ReturnType<typeof setTimeout> | undefined;
 let previousOverflow = '';
+let previousCompensation = '';
 let scrollLocked = false;
+
+function releaseScrollLock() {
+  if (!scrollLocked) return;
+
+  const root = document.documentElement;
+  root.style.overflow = previousOverflow;
+  root.classList.remove('is-preloading');
+  if (previousCompensation) {
+    root.style.setProperty('--scrollbar-compensation', previousCompensation);
+  } else {
+    root.style.removeProperty('--scrollbar-compensation');
+  }
+  scrollLocked = false;
+}
 
 function finish() {
   isVisible.value = false;
 }
 
 function completeIntro() {
-  if (scrollLocked) {
-    document.documentElement.style.overflow = previousOverflow;
-    scrollLocked = false;
-  }
+  releaseScrollLock();
   introComplete.value = true;
 }
 
@@ -56,15 +68,20 @@ onMounted(() => {
     return;
   }
 
-  previousOverflow = document.documentElement.style.overflow;
-  document.documentElement.style.overflow = 'hidden';
+  const root = document.documentElement;
+  previousOverflow = root.style.overflow;
+  previousCompensation = root.style.getPropertyValue('--scrollbar-compensation');
+  const scrollbarWidth = Math.max(0, window.innerWidth - root.clientWidth);
+  root.style.setProperty('--scrollbar-compensation', `${scrollbarWidth}px`);
+  root.classList.add('is-preloading');
+  root.style.overflow = 'hidden';
   scrollLocked = true;
   messageTimeout = setTimeout(showNextMessage, messageDuration);
 });
 
 onUnmounted(() => {
   clearTimeout(messageTimeout);
-  if (scrollLocked) document.documentElement.style.overflow = previousOverflow;
+  releaseScrollLock();
 });
 </script>
 

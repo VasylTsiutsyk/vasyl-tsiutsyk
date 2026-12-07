@@ -2,6 +2,10 @@
 @use './base/functions' as *;
 @use './base/mixins' as *;
 
+:root { --scrollbar-compensation: 0px; }
+
+html.is-preloading body { padding-inline-end: var(--scrollbar-compensation); }
+
 #main-content, #top, #work, #services, #about, #contact { scroll-margin-top: 5.5rem; }
 
 @media (max-width: 37.5rem) {

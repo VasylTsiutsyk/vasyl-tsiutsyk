@@ -75,7 +75,6 @@ import { SOCIAL_LINKS } from '~/constants/social';
 
     @include respond-below(sm) {
       flex-direction: column;
-      align-items: flex-start;
     }
 
     &:not(:first-child) {

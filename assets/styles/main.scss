@@ -2,28 +2,34 @@
 @use './base/functions' as *;
 @use './base/mixins' as *;
 
+:root {
+  --scrollbar-compensation: 0px;
+}
+
+html.is-preloading body {
+  padding-inline-end: var(--scrollbar-compensation);
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+
+  @include respond-below(md) {
+    scroll-margin-top: 7rem;
+  }
+}
+
 body {
-  background-color: var(--color-black-sinister);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size);
   font-weight: var(--body-font-weight);
   line-height: var(--body-line-height);
+  background-color: var(--color-black-sinister);
   color: var(--color-white);
-
-  &:has(.preloader) {
-    overflow: hidden;
-
-    @include respond-above(md) {
-      padding-right: var(--scrollbar-width);
-    }
-  }
 }
 
 // Scrollbars
 * {
-  // cursor: none;
-
-  @include scrollbars(var(--scrollbar-width), var(--color-primary), var(--color-gray));
+  @include scrollbars(var(--scrollbar-width), rgb(255 255 255 / 10%), rgb(255 255 255 / 10%));
 }
 
 // Selection
@@ -42,10 +48,9 @@ body {
   height: 100vh;
 }
 
-// wrapper to prevent horizontal scroll
-// if you want use position: sticky; - need to remove // overflow: hidden // !!!
+// Clip horizontal overflow without creating a scroll container for the sticky header.
 .wrapper {
-  overflow: hidden;
+  overflow: clip;
   min-height: 100vh;
 
   &--visible {
@@ -257,64 +262,75 @@ h6,
   }
 }
 
-// Swiper Settings
-.swiper-texts {
-  .swiper-wrapper {
-    transition-timing-function: linear;
+/* Eyebrow */
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--color-gray);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
-    .swiper-slide {
-      text-align: center;
+/* Action Link */
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-white);
+  border-radius: var(--border-radius-4);
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-md);
+  font-weight: var(--body-font-weight);
+  line-height: 1.2;
+  background: none;
+  color: var(--color-white);
+  transition:
+    border-color var(--transition-duration),
+    background-color var(--transition-duration),
+    color var(--transition-duration);
+
+  &:not(:disabled) {
+    cursor: pointer;
+
+    @include hover {
+      background-color: var(--color-white);
+      color: var(--color-black-sinister);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-white);
+      outline-offset: 3px;
+    }
+  }
+
+  &--primary {
+    background-color: var(--color-white);
+    color: var(--color-black-sinister);
+
+    &:not(:disabled) {
+      @include hover {
+        border-color: var(--color-gray);
+        background-color: var(--color-gray);
+      }
     }
   }
 }
 
-// Adaptive Vars
-:root {
-  @include respond-below(md) {
-    --container-padding: 1.25rem;
-  }
-}
+/* Action Link */
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: var(--space-3);
+  left: var(--space-3);
+  transform: translateY(-200%);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  color: var(--color-black-sinister);
 
-// SOC
-.soc {
-  --soc-icon-size: 3rem;
-
-  display: flex;
-  flex-wrap: wrap;
-  gap: rem(8) rem(12);
-
-  > li {
-    > a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: rem(1) solid var(--color-white);
-      border-radius: var(--soc-icon-size);
-      width: var(--soc-icon-size);
-      height: var(--soc-icon-size);
-      font-size: calc(var(--soc-icon-size) * 0.5);
-      transition:
-        background-color var(--transition-duration-primary),
-        color var(--transition-duration-primary);
-
-      @include hover {
-        border-color: var(--color-white);
-        background-color: var(--color-white);
-        color: var(--color-black-sinister);
-      }
-
-      &:focus {
-        outline: none;
-        border-color: var(--color-white);
-        background-color: var(--color-white);
-        color: var(--color-black-sinister);
-      }
-
-      &:active {
-        border-color: var(--color-white);
-        background-color: var(--color-white);
-        color: var(--color-black-sinister);
-      }
+  &:not(:disabled) {
+    &:focus {
+      transform: translateY(0);
     }
   }
 }

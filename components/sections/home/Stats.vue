@@ -1,10 +1,12 @@
 <template>
-  <section class="section-stats" aria-label="My Personal Statistics">
-    <div class="section-stats__container container">
-      <div class="section-stats__wrap">
-        <ul class="section-stats__row">
-          <li v-for="stat in statsStore.statistics" :key="stat.id" class="section-stats__col">
-            <StatsCard :value="stat.value" :label="stat.label" />
+  <section ref="sectionRef" class="stats" aria-label="Experience at a glance">
+    <div class="stats__container container">
+      <div class="stats__wrap">
+        <ul class="stats__grid">
+          <li v-for="(stat, index) in statistics" :key="stat.label" class="stats__item">
+            <strong class="stats__value" aria-hidden="true">{{ displayedValues[index] }}+</strong>
+            <span class="sr-only">{{ stat.value }}+ </span>
+            <span class="stats__label">{{ stat.label }}</span>
           </li>
         </ul>
       </div>
@@ -12,44 +14,128 @@
   </section>
 </template>
 
-<script setup>
-import { useStatsStore } from '~/stores/stats';
+<script setup lang="ts">
+import { gsap } from 'gsap';
+import { CAREER_START_DATE, COMPLETED_PROJECTS, SATISFIED_CLIENTS } from '~/constants/stats';
 
-import StatsCard from '~/components/general/StatsCard.vue';
+const today = new Date();
+const anniversaryPassed = today.getMonth() + 1 >= CAREER_START_DATE.month;
+const experienceYears = today.getFullYear() - CAREER_START_DATE.year - Number(!anniversaryPassed);
+const statistics = [
+  { value: experienceYears, label: 'years of experience' },
+  { value: COMPLETED_PROJECTS, label: 'projects completed' },
+  { value: SATISFIED_CLIENTS, label: 'clients worked with' },
+];
 
-const statsStore = useStatsStore();
-</script>
+const introComplete = useState<boolean>('portfolio-intro-complete', () => false);
+const sectionRef = ref<HTMLElement | null>(null);
+const isInView = ref(false);
+const displayedValues = ref(statistics.map((stat) => stat.value));
+let observer: IntersectionObserver | undefined;
+let animation: gsap.core.Timeline | undefined;
+let stopVisibilityWatch: ReturnType<typeof watch> | undefined;
+let motionQuery: MediaQueryList | undefined;
+let hasAnimated = false;
 
-<style lang="scss">
-@use 'assets/styles/base/functions' as *;
-@use 'assets/styles/base/mixins' as *;
+function showFinalValues() {
+  displayedValues.value = statistics.map((stat) => stat.value);
+}
 
-.section-stats {
-  --section-py: #{fluid(80, 64)};
+function handleMotionChange(event: MediaQueryListEvent) {
+  if (!event.matches) return;
+  animation?.kill();
+  observer?.disconnect();
+  hasAnimated = true;
+  showFinalValues();
+}
 
-  &__wrap {
-    padding-block: var(--section-py);
+function animateStatistics() {
+  if (hasAnimated || !introComplete.value || !isInView.value) return;
+  hasAnimated = true;
+  observer?.disconnect();
+  animation = gsap.timeline({ onComplete: showFinalValues });
+
+  statistics.forEach((stat, index) => {
+    const counter = { value: 0 };
+    animation?.to(
+      counter,
+      {
+        value: stat.value,
+        duration: 1.4,
+        ease: 'power2.out',
+        onUpdate: () => {
+          displayedValues.value[index] = Math.round(counter.value);
+        },
+      },
+      index * 0.12,
+    );
+  });
+}
+
+onMounted(() => {
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  motionQuery.addEventListener('change', handleMotionChange);
+  if (motionQuery.matches) return;
+
+  displayedValues.value = statistics.map(() => 0);
+  if (sectionRef.value && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView.value = entry.isIntersecting;
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(sectionRef.value);
+  } else {
+    isInView.value = true;
   }
 
-  &__row {
-    --col-width: 50%;
-    --col-gap: 2rem;
+  stopVisibilityWatch = watch([introComplete, isInView], animateStatistics, { immediate: true });
+});
 
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: var(--col-gap);
-    margin-inline: calc(var(--col-gap) / 2 * -1);
+onUnmounted(() => {
+  stopVisibilityWatch?.();
+  observer?.disconnect();
+  motionQuery?.removeEventListener('change', handleMotionChange);
+  animation?.kill();
+});
+</script>
 
-    @include respond-above(sm) {
-      --col-width: 33.33%;
+<style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
+
+.stats {
+  border-block: 1px solid var(--color-gray-blur);
+
+  &__wrap {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+
+    @include respond-below(sm) {
+      grid-template-columns: 1fr;
     }
   }
 
-  &__col {
-    flex: 0 0 var(--col-width);
-    max-width: var(--col-width);
-    padding-inline: calc(var(--col-gap) / 2);
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__value {
+    font-family: var(--display-font-family);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  &__label {
+    color: var(--color-gray);
   }
 }
 </style>

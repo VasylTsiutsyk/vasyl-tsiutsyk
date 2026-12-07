@@ -1,121 +1,97 @@
 <template>
-  <section class="section-cta">
+  <section id="contact" class="section-cta" aria-labelledby="contact-title">
     <div class="section-cta__container container">
       <div class="section-cta__wrap">
-        <div class="section-cta__row">
-          <div class="section-cta__col">
-            <h2 class="section-cta__title">
-              <span data-aos="fade-right">GET IN TOUCH</span>
+        <p class="section-cta__eyebrow eyebrow">Contact</p>
 
-              <small data-aos="fade-right" data-aos-delay="200">with me</small>
-            </h2>
-          </div>
+        <h2 id="contact-title" class="section-cta__title">Have a frontend project in mind?</h2>
 
-          <div class="section-cta__col">
-            <ul class="section-cta__soc soc">
-              <li v-for="link in socLinks" :key="link.id">
-                <a :href="link.ref" target="_blank" rel="noopener noreferrer" :aria-label="link.label">
-                  <i class="fab" :class="link.icon"></i>
-                </a>
-              </li>
-            </ul>
-          </div>
+        <p class="section-cta__intro">Tell me about the scope, timeline, and the team you are working with.</p>
+
+        <div class="section-cta__actions">
+          <a :href="SOCIAL_LINKS.telegram" target="_blank" rel="noopener noreferrer" class="action-link action-link--primary">
+            <span>Message me on Telegram</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+
+          <a :href="SOCIAL_LINKS.linkedin" target="_blank" rel="noopener noreferrer" class="action-link">
+            <span>Connect on LinkedIn</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
+
+        <p class="section-cta__secondary">
+          You can also review my code on
+          <a :href="SOCIAL_LINKS.github" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+          .
+        </p>
       </div>
     </div>
   </section>
 </template>
 
-<script setup>
-const socLinks = [
-  {
-    id: 'telegram',
-    ref: 'https://telegram.me/tsiutsyk',
-    icon: 'fa-telegram',
-    label: 'Go to Telegram',
-  },
-  {
-    id: 'github',
-    ref: 'https://github.com/VasylTsiutsyk',
-    icon: 'fa-github',
-    label: 'Go to Github',
-  },
-  {
-    id: 'linkedin',
-    ref: 'https://www.linkedin.com/in/vasyl-tsiutsyk-85147317b/',
-    icon: 'fa-linkedin',
-    label: 'Go to Linkedin Profile',
-  },
-  {
-    id: 'instagram',
-    ref: 'https://www.instagram.com/v_tsiutsyk/',
-    icon: 'fa-instagram',
-    label: 'Go to Instagram',
-  },
-];
+<script setup lang="ts">
+import { SOCIAL_LINKS } from '~/constants/social';
 </script>
 
-<style lang="scss">
-@use 'assets/styles/base/functions' as *;
-@use 'assets/styles/base/mixins' as *;
+<style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
 
 .section-cta {
-  --section-py: #{fluid(96, 64)};
+  position: relative;
+  border-top: 1px solid var(--color-gray-blur);
+  overflow: hidden;
 
   &__wrap {
-    padding-block: var(--section-py);
-  }
-
-  &__row {
-    --col-width: 100%;
-    --col-gap: 2.5rem;
-
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: var(--col-gap);
-    margin-inline: calc(var(--col-gap) / 2 * -1);
-
-    @include respond-above(sm) {
-      --col-width: 50%;
-      --col-gap: 3rem;
-    }
-  }
-
-  &__col {
-    flex: 0 0 var(--col-width);
-    max-width: var(--col-width);
-    padding-inline: calc(var(--col-gap) / 2);
+    padding-block: clamp(3.5rem, 6vw, 6rem);
   }
 
   &__title {
-    max-width: fit-content;
-    font-size: fluid(91, 64);
-    line-height: 1.1;
-    text-align: right;
+    max-width: 17ch;
+  }
 
-    span {
-      text-transform: uppercase;
-    }
+  &__intro {
+    max-width: 42rem;
+    font-size: var(--text-lg);
+    color: var(--color-fg-muted);
 
-    small {
-      display: block;
-      font-family: var(--font-family-primary);
-      font-size: 33%;
+    &:not(:first-child) {
+      margin-block-start: var(--space-4);
     }
   }
 
-  &__form {
-    @include respond-above(md) {
-      margin-right: auto;
-      margin-left: auto;
-      max-width: rem(372);
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+
+    @include respond-below(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
     }
   }
 
-  &__soc {
-    &.soc {
-      justify-content: center;
+  &__secondary {
+    color: var(--color-fg-muted);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
+    }
+
+    > a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      @include hover {
+        text-decoration: none;
+      }
     }
   }
 }

@@ -1,162 +1,99 @@
 <template>
-  <section class="section-about">
-    <div class="section-about__container container">
-      <div class="section-about__wrap">
-        <div class="section-about__header">
-          <h2 class="section-about__title">About</h2>
-        </div>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="about__container container">
+      <div class="about__wrap">
+        <p class="about__eyebrow eyebrow">About</p>
+        <h2 id="about-title" class="about__title">Experience</h2>
+        <p class="about__intro">
+          I focus on responsive, accessible, semantic HTML/CSS implementation and Vue/Nuxt frontend development. Since September 2020, I have
+          also worked independently with selected clients alongside my team roles.
+        </p>
 
-        <div class="section-about__body">
-          <div class="section-about__row">
-            <div class="section-about__col">
-              <!-- Soft Skills -->
-              <div class="section-about__group about-group">
-                <h3 class="about-group__title">Soft Skills</h3>
-
-                <div class="about-group__description">
-                  <ul>
-                    <li>Responsibility</li>
-                    <li>Communication Skills</li>
-                    <li>Quick-learning</li>
-                    <li>Punctuality</li>
-                    <li>Good analytical skills</li>
-                    <li>Creative</li>
-                  </ul>
-                </div>
-              </div>
+        <ol class="about__list">
+          <li class="about__item">
+            <div class="about__period"><time datetime="2024-10">Oct 2024</time> — Present</div>
+            <div class="about__details">
+              <h3 class="about__company">EasyBase</h3>
+              <p class="about__role">Frontend Lead · Vue 2, Nuxt 2, Nuxt 4</p>
             </div>
-
-            <div class="section-about__col">
-              <!-- Hard Skills -->
-              <div class="section-about__group about-group">
-                <h3 class="about-group__title">Hard Skills</h3>
-
-                <div class="about-group__description">
-                  <ul>
-                    <li>HTML5</li>
-                    <li>CSS3, SASS/SCSS/LESS, BEM, Bootstap, TailwindCSS</li>
-                    <li>Native JS/ES6+</li>
-                    <li>Vue 2/3, Nuxt 2/3/4</li>
-                    <li>Gulp, Webpack, Vite</li>
-                    <li>Git, GitHub, GitLab</li>
-                  </ul>
-                </div>
-              </div>
+          </li>
+          <li class="about__item">
+            <div class="about__period"><time datetime="2020-09">Sep 2020</time> — Present</div>
+            <div class="about__details">
+              <h3 class="about__company">Freelance</h3>
+              <p class="about__role">Frontend development for selected clients, including companies.</p>
             </div>
-          </div>
-
-          <div class="section-about__row">
-            <div class="section-about__col">
-              <!-- Languages -->
-              <div class="section-about__group about-group">
-                <h3 class="about-group__title">Languages</h3>
-
-                <div class="about-group__description">
-                  <ul>
-                    <li>Ukrainian - Native</li>
-
-                    <li>English - Intermediate</li>
-
-                    <li>Russian - X</li>
-                  </ul>
-                </div>
-              </div>
+          </li>
+          <li class="about__item">
+            <div class="about__period"><time datetime="2021-05">May 2021</time> — <time datetime="2023-09">Sep 2023</time></div>
+            <div class="about__details">
+              <h3 class="about__company">Dedicated Lab</h3>
+              <p class="about__role">HTML coder / Frontend Developer · Vue 2</p>
             </div>
-
-            <div class="section-about__col">
-              <!-- Academic Back -->
-              <div class="section-about__group about-group">
-                <h3 class="about-group__title">Academic Back</h3>
-
-                <div class="about-group__description">
-                  <ul>
-                    <li><strong>LPML</strong> - sept 2012 - may 2015</li>
-                    <li><strong>LPNU</strong> - Food Tech (Winemaking) - sept 2015 - dec 2020</li>
-                    <li><strong>LOGOS IT Academy</strong> - sept 2019 - may 2020</li>
-                  </ul>
-                </div>
-              </div>
+          </li>
+          <li class="about__item">
+            <div class="about__period"><time datetime="2020-11">Nov 2020</time> — <time datetime="2021-05">May 2021</time></div>
+            <div class="about__details">
+              <h3 class="about__company">Sphere Partners</h3>
+              <p class="about__role">HTML coder</p>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 </template>
 
-<script setup></script>
+<style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
 
-<style lang="scss">
-@use 'assets/styles/base/functions' as *;
-@use 'assets/styles/base/mixins' as *;
-
-.section-about {
-  --section-py: 4.5rem;
-
-  @include respond-below(md) {
-    --section-py: 3rem;
-  }
-
+.about {
   &__wrap {
-    padding-block: var(--section-py);
+    padding-block: clamp(3.5rem, 6vw, 6rem);
   }
 
-  &__header {
+  &__intro {
+    max-width: 42rem;
+    color: var(--color-gray);
+    font-size: var(--text-lg);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-4);
+    }
+  }
+
+  &__list {
+    max-width: 68rem;
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr);
+    gap: var(--space-3) var(--space-8);
+    border-top: 1px solid var(--color-gray-blur);
+    padding-block: var(--space-6);
+
+    &:last-child {
+      border-bottom: 1px solid var(--color-gray-blur);
+    }
+
+    @include respond-below(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__period,
+  &__role {
+    color: var(--color-gray);
+  }
+
+  &__company {
     &:not(:last-child) {
-      margin-block-end: rem(48);
-
-      @include respond-below(md) {
-        margin-block-end: rem(24);
-      }
-    }
-  }
-
-  &__row {
-    --col-width: 100%;
-    --col-gap: 2rem;
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--col-gap) 0;
-    margin-inline: calc(var(--col-gap) / 2 * -1);
-
-    @include respond-above(md) {
-      --col-width: 50%;
-    }
-
-    &:not(:last-child) {
-      margin-block-end: rem(32);
-
-      @include respond-below(md) {
-        margin-block-end: rem(24);
-      }
-    }
-  }
-
-  &__col {
-    flex: 0 0 var(--col-width);
-    max-inline-size: var(--col-width);
-    padding-inline: calc(var(--col-gap) / 2);
-  }
-}
-
-.about-group {
-  &__title {
-    &:not(:last-child) {
-      margin-block-end: rem(16);
-    }
-  }
-
-  &__description {
-    ul {
-      list-style: disc outside;
-      padding-inline-start: rem(20);
-
-      > li {
-        &:not(:last-child) {
-          margin-block-end: rem(8);
-        }
-      }
+      margin-block-end: var(--space-2);
     }
   }
 }

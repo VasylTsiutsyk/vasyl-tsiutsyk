@@ -15,8 +15,7 @@
 import { CAREER_START_DATE, COMPLETED_PROJECTS, SATISFIED_CLIENTS } from '~/constants/stats';
 
 const today = new Date();
-const anniversaryPassed = today.getMonth() + 1 > CAREER_START_DATE.month
-  || (today.getMonth() + 1 === CAREER_START_DATE.month && today.getDate() >= CAREER_START_DATE.day);
+const anniversaryPassed = today.getMonth() + 1 >= CAREER_START_DATE.month;
 const experienceYears = today.getFullYear() - CAREER_START_DATE.year - Number(!anniversaryPassed);
 const statistics = [
   { value: experienceYears, label: 'years of experience' },

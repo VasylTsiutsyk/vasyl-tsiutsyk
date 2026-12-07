@@ -1,5 +1,5 @@
 <template>
-  <Transition name="preloader-fade">
+  <Transition name="preloader-fade" @after-leave="completeIntro">
     <div v-if="isVisible" class="preloader" aria-hidden="true">
       <p class="preloader__text">{{ messages[currentMessageIndex] }}</p>
     </div>
@@ -28,11 +28,14 @@ let previousOverflow = '';
 let scrollLocked = false;
 
 function finish() {
+  isVisible.value = false;
+}
+
+function completeIntro() {
   if (scrollLocked) {
     document.documentElement.style.overflow = previousOverflow;
     scrollLocked = false;
   }
-  isVisible.value = false;
   introComplete.value = true;
 }
 
@@ -49,6 +52,7 @@ function showNextMessage() {
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     finish();
+    completeIntro();
     return;
   }
 

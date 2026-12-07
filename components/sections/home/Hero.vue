@@ -11,8 +11,8 @@
         </h1>
 
         <p class="hero__lead">
-          I specialize in professional, responsive, accessible, and semantic HTML/CSS implementation, alongside Vue and Nuxt frontend
-          development.
+          I specialize in professional, responsive, accessible, and semantic HTML/CSS implementation, alongside Vue and
+          Nuxt frontend development.
         </p>
 
         <div class="hero__actions">
@@ -88,7 +88,7 @@ onUnmounted(() => {
   overflow: hidden;
 
   &__wrap {
-    padding-block: clamp(3.5rem, 6vw, 6rem);
+    padding-block: var(--section-py);
   }
 
   &__title {

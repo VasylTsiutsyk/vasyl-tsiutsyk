@@ -100,7 +100,7 @@ $max-width-container: var(--container); // Content max width
 @mixin border-radius($radius) {
   -webkit-border-radius: $radius;
   border-radius: $radius;
-  background-clip: padding-box;  /* stops bg color from leaking outside the border: */
+  background-clip: padding-box; /* stops bg color from leaking outside the border: */
 }
 
 /* Opacity
@@ -135,7 +135,7 @@ $max-width-container: var(--container); // Content max width
   white-space: nowrap;
   text-overflow: ellipsis;
 
-  @supports (-webkit-line-clamp: $linesNum ) {
+  @supports (-webkit-line-clamp: $linesNum) {
     /* stylelint-disable-next-line value-no-vendor-prefix */
     display: -webkit-box;
     overflow: hidden;
@@ -178,7 +178,7 @@ $max-width-container: var(--container); // Content max width
 ------------------------- */
 // @include scrollbars(0.5rem, pink, red);
 
-@mixin scrollbars($size, $foreground-color, $background-color: mix($foreground-color, white,  50%)) {
+@mixin scrollbars($size, $foreground-color, $background-color: mix($foreground-color, white, 50%)) {
   // For Google Chrome
   &::-webkit-scrollbar {
     width: $size;
@@ -228,7 +228,7 @@ $max-width-container: var(--container); // Content max width
     border-bottom: $size solid transparent;
     border-left: $size solid $color;
     margin-right: -$size;
-  } @else if  $direction == left {
+  } @else if $direction == left {
     border-top: $size solid transparent;
     border-bottom: $size solid transparent;
     border-right: $size solid $color;
@@ -252,17 +252,14 @@ $max-width-container: var(--container); // Content max width
       line-height: $min-font-size * 1.618;
 
       @media screen and (min-width: $min-width) {
-        font-size:
-          calc(
-            #{$min-font-size} + #{strip-unit($max-font-size - $min-font-size)} *
+        font-size: calc(
+          #{$min-font-size} + #{strip-unit($max-font-size - $min-font-size)} *
             ((100vw - #{$min-width}) / #{strip-unit($max-width - $min-width)})
-          );
-        line-height:
-          calc(
-            #{$min-font-size} + #{strip-unit($max-font-size - $min-font-size)} *
-            1.618 *
+        );
+        line-height: calc(
+          #{$min-font-size} + #{strip-unit($max-font-size - $min-font-size)} * 1.618 *
             ((100vw - #{$min-width}) / #{strip-unit($max-width - $min-width)})
-          );
+        );
       }
 
       @media screen and (min-width: $max-width) {
@@ -280,11 +277,7 @@ $max-width-container: var(--container); // Content max width
 //   z-index: z-index('header');
 // }
 
-$z-indexes: (
-  'modal',
-  'sidebar',
-  'header'
-);
+$z-indexes: ('modal', 'sidebar', 'header');
 
 @function z-index($name) {
   @if index($z-indexes, $name) {
@@ -322,9 +315,5 @@ $z-indexes: (
   $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
   $yAxisIntersection: -$minWidth * $slope + $minSize;
 
-  @return clamp(
-    #{$minSize * 1rem},
-    #{$yAxisIntersection * 1rem} + #{$slope * 100vw},
-    #{$maxSize * 1rem}
-  );
+  @return clamp(#{$minSize * 1rem}, #{$yAxisIntersection * 1rem} + #{$slope * 100vw}, #{$maxSize * 1rem});
 }

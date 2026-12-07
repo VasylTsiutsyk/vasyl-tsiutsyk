@@ -1,12 +1,14 @@
 <template>
-  <section ref="sectionRef" class="stats" aria-label="Experience at a glance">
-    <div class="stats__container container">
-      <div class="stats__wrap">
-        <ul class="stats__grid">
-          <li v-for="(stat, index) in statistics" :key="stat.label" class="stats__item">
-            <strong class="stats__value" aria-hidden="true">{{ displayedValues[index] }}+</strong>
+  <section ref="sectionRef" class="section-stats" aria-label="Experience at a glance">
+    <div class="section-stats__container container">
+      <div class="section-stats__wrap">
+        <ul class="section-stats__grid">
+          <li v-for="(stat, index) in statistics" :key="stat.label" class="section-stats__item">
+            <strong class="section-stats__value" aria-hidden="true">{{ displayedValues[index] }}+</strong>
+
             <span class="sr-only">{{ stat.value }}+ </span>
-            <span class="stats__label">{{ stat.label }}</span>
+
+            <span class="section-stats__label">{{ stat.label }}</span>
           </li>
         </ul>
       </div>
@@ -104,11 +106,13 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 @use '@/assets/styles/base/mixins' as *;
 
-.stats {
+.section-stats {
+  position: relative;
   border-block: 1px solid var(--color-gray-blur);
+  overflow: hidden;
 
   &__wrap {
-    padding-block: clamp(3.5rem, 6vw, 6rem);
+    padding-block: var(--section-py);
   }
 
   &__grid {
@@ -135,7 +139,7 @@ onUnmounted(() => {
   }
 
   &__label {
-    color: var(--color-gray);
+    color: var(--color-fg-muted);
   }
 }
 </style>

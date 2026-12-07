@@ -51,7 +51,7 @@ import { SOCIAL_LINKS } from '~/constants/social';
   overflow: hidden;
 
   &__wrap {
-    padding-block: clamp(3.5rem, 6vw, 6rem);
+    padding-block: var(--section-py);
   }
 
   &__title {

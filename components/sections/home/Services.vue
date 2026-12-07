@@ -59,7 +59,7 @@ const serviceCards = [
   overflow: hidden;
 
   &__wrap {
-    padding-block: clamp(3.5rem, 6vw, 6rem);
+    padding-block: var(--section-py);
   }
 
   &__grid {

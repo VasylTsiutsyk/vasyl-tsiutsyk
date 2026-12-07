@@ -141,4 +141,7 @@ $browser-context: 16;
   --select-line-height: 1;
   --select-bg-color: var(--color-white);
   --select-text-color: var(--color-black);
+
+  /* Section */
+  --section-py: clamp(3.5rem, 6vw, 6rem);
 }

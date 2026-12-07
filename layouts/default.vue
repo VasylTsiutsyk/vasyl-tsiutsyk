@@ -1,9 +1,13 @@
 <template>
   <div class="wrapper">
     <a class="skip-link" href="#main-content">Skip to content</a>
+
     <AppPreloader />
+
     <AppHeader />
+
     <slot />
+
     <AppFooter />
   </div>
 </template>
@@ -20,6 +24,7 @@ let disposed = false;
 onMounted(async () => {
   const { default: Lenis } = await import('lenis');
   if (disposed) return;
+
   lenis = new Lenis({ autoRaf: true, anchors: true });
 });
 

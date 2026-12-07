@@ -2,6 +2,13 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-07',
   devtools: { enabled: false },
   css: ['~/assets/styles/index.scss'],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: { api: 'modern-compiler' },
+      },
+    },
+  },
   nitro: { prerender: { failOnError: true } },
   app: {
     baseURL: '/vasyl-tsiutsyk/',

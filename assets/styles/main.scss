@@ -2,67 +2,34 @@
 @use './base/functions' as *;
 @use './base/mixins' as *;
 
-:root { --scrollbar-compensation: 0px; }
+:root {
+  --scrollbar-compensation: 0px;
+}
 
-html.is-preloading body { padding-inline-end: var(--scrollbar-compensation); }
+html.is-preloading body {
+  padding-inline-end: var(--scrollbar-compensation);
+}
 
-#main-content, #top, #work, #services, #about, #contact { scroll-margin-top: 5.5rem; }
+section[id] {
+  scroll-margin-top: 5.5rem;
 
-@media (max-width: 37.5rem) {
-  #main-content, #top, #work, #services, #about, #contact { scroll-margin-top: 7rem; }
+  @include respond-below(md) {
+    scroll-margin-top: 7rem;
+  }
 }
 
 body {
-  background-color: var(--color-black-sinister);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size);
   font-weight: var(--body-font-weight);
   line-height: var(--body-line-height);
+  background-color: var(--color-black-sinister);
   color: var(--color-white);
-
 }
-
-.portfolio-section { padding-block: clamp(4rem, 7vw, 6rem); }
-.eyebrow { margin-bottom: 0.75rem; color: var(--color-gray); font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.section-intro { max-width: 42rem; margin-top: 1rem; color: var(--color-gray); font-size: 1.125rem; }
-.action-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  border: 1px solid var(--color-white);
-  border-radius: 0.25rem;
-  padding: 0.75rem 1.25rem;
-  background: transparent;
-  color: var(--color-white);
-  font: inherit;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-
-  &:hover { background: var(--color-white); color: var(--color-black-sinister); }
-  &:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; }
-  &--primary { background: var(--color-white); color: var(--color-black-sinister); }
-  &--primary:hover { background: var(--color-gray); }
-}
-.skip-link {
-  position: absolute;
-  z-index: 100;
-  top: 0.75rem;
-  left: 0.75rem;
-  transform: translateY(-200%);
-  padding: 0.75rem 1rem;
-  background: var(--color-white);
-  color: var(--color-black-sinister);
-
-  &:focus { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) { .action-link { transition: none; } }
 
 // Scrollbars
 * {
-  // cursor: none;
-
-  @include scrollbars(var(--scrollbar-width), var(--color-primary), var(--color-gray));
+  @include scrollbars(var(--scrollbar-width), rgb(255 255 255 / 10%), rgb(255 255 255 / 10%));
 }
 
 // Selection
@@ -295,9 +262,75 @@ h6,
   }
 }
 
-// Adaptive Vars
-:root {
-  @include respond-below(md) {
-    --container-padding: 1.25rem;
+/* Eyebrow */
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--color-gray);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Action Link */
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-white);
+  border-radius: var(--border-radius-4);
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-md);
+  font-weight: var(--body-font-weight);
+  line-height: 1.2;
+  background: none;
+  color: var(--color-white);
+  transition:
+    border-color var(--transition-duration),
+    background-color var(--transition-duration),
+    color var(--transition-duration);
+
+  &:not(:disabled) {
+    cursor: pointer;
+
+    @include hover {
+      background-color: var(--color-white);
+      color: var(--color-black-sinister);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-white);
+      outline-offset: 3px;
+    }
+  }
+
+  &--primary {
+    background-color: var(--color-white);
+    color: var(--color-black-sinister);
+
+    &:not(:disabled) {
+      @include hover {
+        border-color: var(--color-gray);
+        background-color: var(--color-gray);
+      }
+    }
+  }
+}
+
+/* Action Link */
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: var(--space-3);
+  left: var(--space-3);
+  transform: translateY(-200%);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  color: var(--color-black-sinister);
+
+  &:not(:disabled) {
+    &:focus {
+      transform: translateY(0);
+    }
   }
 }

@@ -1,20 +1,34 @@
 <template>
-  <section id="work" class="portfolio-section" aria-labelledby="work-title">
-    <div class="container">
-      <p class="eyebrow">Portfolio</p>
-      <h2 id="work-title">Selected work</h2>
-      <p class="section-intro">A selection of websites and interfaces I have worked on.</p>
+  <section id="work" class="projects" aria-labelledby="work-title">
+    <div class="projects__container container">
+      <div class="projects__wrap">
+        <p class="projects__eyebrow eyebrow">Portfolio</p>
 
-      <ul v-if="projects.length" id="project-list" class="projects-grid">
-        <li v-for="project in visibleProjects" :key="project.id">
-          <ProjectCard :project="project" />
-        </li>
-      </ul>
-      <p v-else class="section-intro" role="status">Project examples are temporarily unavailable. Please get in touch for relevant work.</p>
+        <h2 id="work-title" class="projects__title">Selected work</h2>
 
-      <button v-if="projects.length > featuredCount" class="action-link projects-more" type="button" aria-controls="project-list" :aria-expanded="showAll" @click="showAll = !showAll">
-        {{ showAll ? 'Show selected work' : `View all ${projects.length} projects` }}
-      </button>
+        <p class="projects__intro">A selection of websites and interfaces I have worked on.</p>
+
+        <ul v-if="projects.length" id="project-list" class="projects__grid">
+          <li v-for="project in visibleProjects" :key="project.id" class="projects__item">
+            <ProjectCard :project="project" />
+          </li>
+        </ul>
+
+        <p v-else class="projects__empty" role="status">
+          Project examples are temporarily unavailable. Please get in touch for relevant work.
+        </p>
+
+        <button
+          v-if="projects.length > featuredCount"
+          type="button"
+          aria-controls="project-list"
+          :aria-expanded="showAll"
+          class="projects__more action-link"
+          @click="showAll = !showAll"
+        >
+          {{ showAll ? 'Show selected work' : `View all ${projects.length} projects` }}
+        </button>
+      </div>
     </div>
   </section>
 </template>
@@ -26,17 +40,48 @@ import ProjectCard from '~/components/general/ProjectCard.vue';
 const props = defineProps<{ projects: PortfolioProject[] }>();
 const featuredCount = 6;
 const showAll = ref(false);
-const visibleProjects = computed(() => showAll.value ? props.projects : props.projects.slice(0, featuredCount));
+const visibleProjects = computed(() => (showAll.value ? props.projects : props.projects.slice(0, featuredCount)));
 </script>
 
-<style lang="scss">
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 1.25rem;
-  margin-top: 2rem;
+<style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
 
-  @media (max-width: 48rem) { grid-template-columns: 1fr; }
+.projects {
+  &__wrap {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+  }
+
+  &__intro,
+  &__empty {
+    max-width: 42rem;
+    color: var(--color-gray);
+    font-size: var(--text-lg);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-4);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-5);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
+    }
+
+    @include respond-below(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__more {
+    cursor: pointer;
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
+    }
+  }
 }
-.projects-more { margin-top: 2rem; cursor: pointer; }
 </style>

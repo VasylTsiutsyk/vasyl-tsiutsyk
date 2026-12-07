@@ -1,24 +1,98 @@
 <template>
-  <section id="contact" class="portfolio-section contact-section" aria-labelledby="contact-title">
-    <div class="container">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Have a frontend project in mind?</h2>
-      <p class="section-intro">Tell me about the scope, timeline, and the team you are working with.</p>
-      <div class="contact-section__actions">
-        <a class="action-link action-link--primary" href="https://telegram.me/tsiutsyk" target="_blank" rel="noopener noreferrer">Message me on Telegram <span class="sr-only">(opens in a new tab)</span></a>
-        <a class="action-link" href="https://www.linkedin.com/in/vasyl-tsiutsyk-85147317b/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
+  <section id="contact" class="section-cta" aria-labelledby="contact-title">
+    <div class="section-cta__container container">
+      <div class="section-cta__wrap">
+        <p class="section-cta__eyebrow eyebrow">Contact</p>
+
+        <h2 id="contact-title" class="section-cta__title">Have a frontend project in mind?</h2>
+
+        <p class="section-cta__intro">Tell me about the scope, timeline, and the team you are working with.</p>
+
+        <div class="section-cta__actions">
+          <a :href="SOCIAL_LINKS.telegram" target="_blank" rel="noopener noreferrer" class="action-link action-link--primary">
+            <span>Message me on Telegram</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+
+          <a :href="SOCIAL_LINKS.linkedin" target="_blank" rel="noopener noreferrer" class="action-link">
+            <span>Connect on LinkedIn</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+
+        <p class="section-cta__secondary">
+          You can also review my code on
+          <a :href="SOCIAL_LINKS.github" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+          .
+        </p>
       </div>
-      <p class="contact-section__secondary">You can also review my code on <a href="https://github.com/VasylTsiutsyk" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a>.</p>
     </div>
   </section>
 </template>
 
-<style lang="scss">
-.contact-section {
+<script setup lang="ts">
+import { SOCIAL_LINKS } from '~/constants/social';
+</script>
+
+<style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
+
+.section-cta {
+  position: relative;
   border-top: 1px solid var(--color-gray-blur);
-  h2 { max-width: 17ch; }
-  &__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  &__secondary { margin-top: 2rem; color: var(--color-gray); }
-  &__secondary a { color: var(--color-white); text-underline-offset: 0.2em; }
+  overflow: hidden;
+
+  &__wrap {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+  }
+
+  &__title {
+    max-width: 17ch;
+  }
+
+  &__intro {
+    max-width: 42rem;
+    font-size: var(--text-lg);
+    color: var(--color-fg-muted);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-4);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+
+    @include respond-below(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
+    }
+  }
+
+  &__secondary {
+    color: var(--color-fg-muted);
+
+    &:not(:first-child) {
+      margin-block-start: var(--space-8);
+    }
+
+    > a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      @include hover {
+        text-decoration: none;
+      }
+    }
+  }
 }
 </style>

@@ -6,6 +6,8 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
+    "format:main": "prettier --write assets/styles/main.scss",
+    "format:main:check": "prettier --check assets/styles/main.scss",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "gh-pages": "^6.3.0",
+    "prettier": "^3.10.2",
     "sass-embedded": "^1.80.6"
   },
   "engines": {

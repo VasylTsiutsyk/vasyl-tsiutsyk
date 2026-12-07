@@ -1,13 +1,15 @@
 <template>
-  <section ref="sectionRef" class="portfolio-section stats-section" aria-label="Experience at a glance">
-    <div class="container">
-      <ul class="stats-section__grid">
-        <li v-for="(stat, index) in statistics" :key="stat.label">
-          <strong aria-hidden="true">{{ displayedValues[index] }}+</strong>
-          <span class="sr-only">{{ stat.value }}+ </span>
-          <span>{{ stat.label }}</span>
-        </li>
-      </ul>
+  <section ref="sectionRef" class="stats" aria-label="Experience at a glance">
+    <div class="stats__container container">
+      <div class="stats__wrap">
+        <ul class="stats__grid">
+          <li v-for="(stat, index) in statistics" :key="stat.label" class="stats__item">
+            <strong class="stats__value" aria-hidden="true">{{ displayedValues[index] }}+</strong>
+            <span class="sr-only">{{ stat.value }}+ </span>
+            <span class="stats__label">{{ stat.label }}</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </template>
@@ -55,12 +57,18 @@ function animateStatistics() {
 
   statistics.forEach((stat, index) => {
     const counter = { value: 0 };
-    animation?.to(counter, {
-      value: stat.value,
-      duration: 1.4,
-      ease: 'power2.out',
-      onUpdate: () => { displayedValues.value[index] = Math.round(counter.value); },
-    }, index * 0.12);
+    animation?.to(
+      counter,
+      {
+        value: stat.value,
+        duration: 1.4,
+        ease: 'power2.out',
+        onUpdate: () => {
+          displayedValues.value[index] = Math.round(counter.value);
+        },
+      },
+      index * 0.12,
+    );
   });
 }
 
@@ -71,9 +79,12 @@ onMounted(() => {
 
   displayedValues.value = statistics.map(() => 0);
   if (sectionRef.value && 'IntersectionObserver' in window) {
-    observer = new IntersectionObserver(([entry]) => {
-      isInView.value = entry.isIntersecting;
-    }, { threshold: 0.25 });
+    observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView.value = entry.isIntersecting;
+      },
+      { threshold: 0.25 },
+    );
     observer.observe(sectionRef.value);
   } else {
     isInView.value = true;
@@ -90,13 +101,41 @@ onUnmounted(() => {
 });
 </script>
 
-<style lang="scss">
-.stats-section {
+<style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
+
+.stats {
   border-block: 1px solid var(--color-gray-blur);
-  &__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-  li { display: flex; flex-direction: column; gap: 0.5rem; }
-  strong { font-family: var(--display-font-family); font-size: clamp(3rem, 7vw, 6rem); font-weight: 400; line-height: 1; }
-  span { color: var(--color-gray); }
-  @media (max-width: 37.5rem) { &__grid { grid-template-columns: 1fr; } }
+
+  &__wrap {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+
+    @include respond-below(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__value {
+    font-family: var(--display-font-family);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  &__label {
+    color: var(--color-gray);
+  }
 }
 </style>

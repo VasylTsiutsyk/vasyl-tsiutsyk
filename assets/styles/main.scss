@@ -2,16 +2,10 @@
 @use './base/functions' as *;
 @use './base/mixins' as *;
 
-html { scroll-behavior: smooth; }
-
 #main-content, #top, #work, #services, #about, #contact { scroll-margin-top: 5.5rem; }
 
 @media (max-width: 37.5rem) {
   #main-content, #top, #work, #services, #about, #contact { scroll-margin-top: 7rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
 }
 
 body {

@@ -97,14 +97,25 @@ onUnmounted(() => {
   color: var(--color-white);
   text-align: center;
 
-  &__text { font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.2; }
+  &__text {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    line-height: 1.2;
+  }
 }
 
-.preloader-fade-leave-active { transition: opacity 0.4s ease; }
-.preloader-fade-leave-to { opacity: 0; }
+.preloader-fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+.preloader-fade-leave-to {
+  opacity: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .preloader { display: none; }
-  .preloader-fade-leave-active { transition: none; }
+  .preloader {
+    display: none;
+  }
+  .preloader-fade-leave-active {
+    transition: none;
+  }
 }
 </style>

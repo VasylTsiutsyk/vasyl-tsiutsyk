@@ -20,7 +20,12 @@
           <h3 class="section-services__collaboration-title">Ways to work together</h3>
 
           <div class="section-services__collaboration-copy">
-            <p>I'm open to full-time and part-time roles, standalone projects, and joining an existing team.</p>
+            <p>
+              I'm open to <strong>full-time</strong> and <strong>part-time</strong> roles,
+              <strong>standalone projects</strong>, <br />
+              and <strong>joining an existing team</strong>.
+            </p>
+
             <p>I work from Figma and Adobe XD designs to build responsive, accessible frontend interfaces.</p>
           </div>
         </div>
@@ -101,8 +106,14 @@ const serviceCards = [
     font-size: var(--text-lg);
     color: var(--color-fg-muted);
 
-    > p:not(:last-child) {
-      margin-block-end: var(--space-4);
+    > p {
+      &:not(:last-child) {
+        margin-block-end: var(--space-4);
+      }
+
+      strong {
+        color: var(--color-fg);
+      }
     }
   }
 }

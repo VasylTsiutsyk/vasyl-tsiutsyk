@@ -50,6 +50,7 @@ const external = computed(() => /^https?:\/\//i.test(props.project.link ?? ''));
 
 <style lang="scss" scoped>
 @use '@/assets/styles/base/mixins' as *;
+@use '@/assets/styles/base/functions' as *;
 
 .project-card {
   display: block;
@@ -122,8 +123,9 @@ const external = computed(() => /^https?:\/\//i.test(props.project.link ?? ''));
     > li {
       border: 1px solid var(--color-gray-blur);
       border-radius: var(--border-radius-32);
-      padding: var(--space-1) var(--space-3);
+      padding: rem(6) var(--space-3) var(--space-1);
       font-size: var(--text-xs);
+      line-height: 1.2;
     }
   }
 

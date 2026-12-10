@@ -14,17 +14,58 @@
         <ol class="section-about__list">
           <li class="section-about__item">
             <div class="section-about__period"><time datetime="2024-10">Oct 2024</time> — Present</div>
+
             <div class="section-about__details">
               <h3 class="section-about__company">EasyBase</h3>
-              <p class="section-about__role">Frontend Lead · Vue 2, Nuxt 2, Nuxt 4</p>
+
+              <p class="section-about__role">Frontend Lead</p>
+
+              <ul class="section-about__highlights">
+                <li>
+                  Developed new features and reusable components across three connected products built with Vue 2, Nuxt
+                  2, and Nuxt 4, respectively.
+                </li>
+
+                <li>Integrated real-time functionality with WebSockets and connected interfaces to REST APIs.</li>
+
+                <li>
+                  Built interactive experiences with 3D models, MapLibre GL JS maps, sliders, graphics, and HTML Canvas.
+                </li>
+
+                <li>
+                  Optimized and fixed existing components, and improved SEO and accessibility across the products.
+                </li>
+              </ul>
             </div>
           </li>
 
           <li class="section-about__item">
             <div class="section-about__period"><time datetime="2020-09">Sep 2020</time> — Present</div>
+
             <div class="section-about__details">
               <h3 class="section-about__company">Freelance</h3>
+
               <p class="section-about__role">Frontend development for selected clients, including companies.</p>
+
+              <ul class="section-about__highlights">
+                <li>
+                  Built responsive, semantic interfaces with pure JS(ES6+), HTML, CSS/SCSS, Vue 2/3, and Nuxt 3/4 using
+                  Gulp, Webpack, and Vite. Developed Vue and Nuxt components with TypeScript.
+                </li>
+
+                <li>Worked with Bootstrap and TailwindCSS for project styling.</li>
+
+                <li>Created custom animations and used GSAP, AOS, WOW.js etc. for motion effects.</li>
+
+                <li>
+                  Integrated date picker libraries, Swiper and Splide sliders, Fancybox galleries, Google Maps and
+                  Leaflet maps, and form controls with Choices.js and noUiSlider.
+                </li>
+
+                <li>
+                  Optimized and fixed existing components, and improved SEO and accessibility for client websites.
+                </li>
+              </ul>
             </div>
           </li>
 
@@ -32,8 +73,10 @@
             <div class="section-about__period">
               <time datetime="2023-12">Dec 2023</time> — <time datetime="2024-05">May 2024</time>
             </div>
+
             <div class="section-about__details">
               <h3 class="section-about__company">DOPOMOGA</h3>
+
               <p class="section-about__role">Charity project · Vue 3, Nuxt 3</p>
             </div>
           </li>
@@ -42,9 +85,11 @@
             <div class="section-about__period">
               <time datetime="2021-05">May 2021</time> — <time datetime="2023-09">Sep 2023</time>
             </div>
+
             <div class="section-about__details">
               <h3 class="section-about__company">DEDICATED LAB</h3>
-              <p class="section-about__role">HTML coder / Frontend Developer · Vue 2</p>
+
+              <p class="section-about__role">HTML-coder / Frontend Developer · Vue 2</p>
             </div>
           </li>
 
@@ -52,9 +97,11 @@
             <div class="section-about__period">
               <time datetime="2020-11">Nov 2020</time> — <time datetime="2021-05">May 2021</time>
             </div>
+
             <div class="section-about__details">
               <h3 class="section-about__company">Sphere Partners</h3>
-              <p class="section-about__role">HTML coder</p>
+
+              <p class="section-about__role">HTML-coder</p>
             </div>
           </li>
         </ol>
@@ -117,14 +164,37 @@ const resumeUrl = `${useRuntimeConfig().app.baseURL}vasyl-tsiutsyk-resume.pdf`;
     }
   }
 
-  &__period,
-  &__role {
+  &__period {
     color: var(--color-fg-muted);
   }
 
   &__company {
     &:not(:last-child) {
       margin-block-end: var(--space-2);
+    }
+  }
+
+  &__role {
+    display: block;
+    font-size: var(--text-md);
+    font-style: italic;
+    color: var(--color-fg-muted);
+
+    &:not(:last-child) {
+      margin-block-end: var(--space-4);
+    }
+  }
+
+  &__highlights {
+    padding-inline-start: var(--space-4);
+    list-style: disc outside;
+    font-size: var(--text-sm);
+    color: var(--color-fg-muted);
+
+    > li {
+      &:not(:last-child) {
+        margin-block-end: var(--space-2);
+      }
     }
   }
 

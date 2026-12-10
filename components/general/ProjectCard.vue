@@ -27,12 +27,20 @@
 
         <p v-if="project.summary">{{ project.summary }}</p>
 
-        <p v-if="project.role" class="project-card__detail"><strong>My role:</strong> {{ project.role }}</p>
+        <p v-if="project.role" class="project-card__detail">
+          <strong>My role:</strong>
+          <span>{{ project.role }}</span>
+        </p>
 
-        <p v-if="project.outcome" class="project-card__detail"><strong>Outcome:</strong> {{ project.outcome }}</p>
+        <p v-if="project.outcome" class="project-card__detail">
+          <strong>Outcome:</strong>
+          <span>{{ project.outcome }}</span>
+        </p>
 
         <ul v-if="project.technologies.length" class="project-card__techs" aria-label="Technologies used">
-          <li v-for="technology in project.technologies" :key="technology">{{ technology }}</li>
+          <li v-for="technology in project.technologies" :key="technology">
+            <span>{{ technology }}</span>
+          </li>
         </ul>
 
         <span v-if="project.link" class="project-card__view">View project <span aria-hidden="true">↗</span></span>

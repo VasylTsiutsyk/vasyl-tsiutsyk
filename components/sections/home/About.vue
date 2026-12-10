@@ -23,7 +23,7 @@
               <ul class="section-about__highlights">
                 <li>
                   Developed new features and reusable components across three connected products built with Vue 2, Nuxt
-                  2, and Nuxt 4, respectively.
+                  2, and Nuxt 4, respectively. Managed application state with Vuex.
                 </li>
 
                 <li>Integrated real-time functionality with WebSockets and connected interfaces to REST APIs.</li>
@@ -49,8 +49,10 @@
 
               <ul class="section-about__highlights">
                 <li>
-                  Built responsive, semantic interfaces with pure JS(ES6+), HTML, CSS/SCSS, Vue 2/3, and Nuxt 3/4 using
-                  Gulp, Webpack, and Vite. Developed Vue and Nuxt components with TypeScript.
+                  Built responsive, semantic layouts for landing pages, corporate websites, online stores, CRM systems,
+                  and betting platforms with pure JS(ES6+), HTML, CSS/SCSS, Vue 2/3, and Nuxt 3/4 using Gulp, Webpack,
+                  and Vite. Developed Vue and Nuxt components with TypeScript and managed application state with Vuex
+                  and Pinia.
                 </li>
 
                 <li>Worked with Bootstrap and TailwindCSS for project styling.</li>
@@ -59,7 +61,8 @@
 
                 <li>
                   Integrated date picker libraries, Swiper and Splide sliders, Fancybox galleries, Google Maps and
-                  Leaflet maps, and form controls with Choices.js and noUiSlider.
+                  Leaflet maps, and form controls with Choices.js and noUiSlider. Created a variety of charts with
+                  Chart.js and ApexCharts.
                 </li>
 
                 <li>

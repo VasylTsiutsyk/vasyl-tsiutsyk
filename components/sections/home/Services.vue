@@ -25,8 +25,6 @@
               <strong>standalone projects</strong>, <br />
               and <strong>joining an existing team</strong>.
             </p>
-
-            <p>I work from Figma and Adobe XD designs to build responsive, accessible frontend interfaces.</p>
           </div>
         </div>
       </div>

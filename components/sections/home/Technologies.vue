@@ -34,7 +34,7 @@ const technologyGroups = [
   },
   {
     title: 'Tooling & collaboration',
-    items: ['Gulp', 'Webpack', 'Vite', 'npm', 'yarn', 'nvm', 'Git', 'GitHub', 'GitLab'],
+    items: ['Gulp', 'Webpack', 'Vite', 'npm', 'yarn', 'nvm', 'Git', 'GitHub', 'GitLab', 'Figma', 'Adobe XD'],
   },
 ] as const;
 </script>

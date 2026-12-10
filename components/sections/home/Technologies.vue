@@ -41,6 +41,7 @@ const technologyGroups = [
 
 <style lang="scss" scoped>
 @use '@/assets/styles/base/mixins' as *;
+@use '@/assets/styles/base/functions' as *;
 
 .section-tech {
   position: relative;
@@ -90,10 +91,13 @@ const technologyGroups = [
   }
 
   &__item {
-    border: 1px solid var(--color-border);
+    border: rem(1) solid var(--color-border);
     border-radius: var(--radius-4);
-    padding: var(--space-2) var(--space-3);
+    padding: rem(7) var(--space-3) rem(3);
+    font-size: var(--text-sm);
+    line-height: 1.2;
     color: var(--color-fg-muted);
+    overflow: hidden;
   }
 }
 </style>

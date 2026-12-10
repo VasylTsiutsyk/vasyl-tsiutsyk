@@ -80,9 +80,11 @@ onUnmounted(() => {
     &:not(:checked) + .theme-control__track .theme-control__icon--moon {
     }
 
-    &:focus-visible + .theme-control__track {
-      outline: 2px solid var(--color-fg);
-      outline-offset: var(--space-1);
+    &:focus-visible {
+      + .theme-control__track {
+        outline: 2px dashed var(--color-fg);
+        outline-offset: 3px;
+      }
     }
   }
 

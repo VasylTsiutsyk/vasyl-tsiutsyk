@@ -41,6 +41,12 @@ body {
   color: var(--color-bg);
 }
 
+// focus visible
+:focus-visible {
+  outline: rem(2) dashed var(--color-primary);
+  outline-offset: rem(2);
+}
+
 // avoid content moving on overflow: hidden
 .disable-scroll {
   position: fixed;

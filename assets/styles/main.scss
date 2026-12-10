@@ -23,19 +23,22 @@ body {
   font-size: var(--body-font-size);
   font-weight: var(--body-font-weight);
   line-height: var(--body-line-height);
-  background-color: var(--color-black-sinister);
-  color: var(--color-white);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  transition:
+    background-color var(--transition-duration),
+    color var(--transition-duration);
 }
 
 // Scrollbars
 * {
-  @include scrollbars(var(--scrollbar-width), rgb(255 255 255 / 10%), rgb(255 255 255 / 10%));
+  @include scrollbars(var(--scrollbar-width), var(--color-scrollbar), var(--color-scrollbar));
 }
 
 // Selection
 ::selection {
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-fg);
+  color: var(--color-bg);
 }
 
 // avoid content moving on overflow: hidden
@@ -118,16 +121,18 @@ body {
 
   mark {
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-bg);
   }
 
   del {
-    background-color: #fbb;
+    background-color: var(--color-deleted-bg);
+    color: var(--color-black-sinister);
     text-decoration: line-through;
   }
 
   ins {
-    background-color: #d4fcbc;
+    background-color: var(--color-inserted-bg);
+    color: var(--color-black-sinister);
     text-decoration: none;
   }
 
@@ -156,15 +161,6 @@ picture {
   img {
     vertical-align: middle;
   }
-}
-
-code {
-  border: 1px dashed #999;
-  border-radius: 0.2rem;
-  padding: 0.1rem 0.3rem 0.2rem;
-  background: #fff3f4;
-  box-decoration-break: clone;
-  word-wrap: break-word;
 }
 
 h1,
@@ -264,11 +260,13 @@ h6,
 
 /* Eyebrow */
 .eyebrow {
-  margin-bottom: 0.75rem;
-  color: var(--color-gray);
-  font-size: 0.875rem;
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--body-font-weight);
+  line-height: 1.2;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--color-fg-muted);
 }
 
 /* Action Link */
@@ -276,15 +274,15 @@ h6,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-white);
-  border-radius: var(--border-radius-4);
+  border: 1px solid var(--color-fg);
+  border-radius: var(--radius-4);
   min-height: var(--space-12);
   padding: var(--space-3) var(--space-6);
   font-size: var(--text-md);
   font-weight: var(--body-font-weight);
   line-height: 1.2;
   background: none;
-  color: var(--color-white);
+  color: var(--color-fg);
   transition:
     border-color var(--transition-duration),
     background-color var(--transition-duration),
@@ -294,24 +292,24 @@ h6,
     cursor: pointer;
 
     @include hover {
-      background-color: var(--color-white);
-      color: var(--color-black-sinister);
+      background-color: var(--color-fg);
+      color: var(--color-bg);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-white);
+      outline: 2px solid var(--color-fg);
       outline-offset: 3px;
     }
   }
 
   &--primary {
-    background-color: var(--color-white);
-    color: var(--color-black-sinister);
+    background-color: var(--color-fg);
+    color: var(--color-bg);
 
     &:not(:disabled) {
       @include hover {
-        border-color: var(--color-gray);
-        background-color: var(--color-gray);
+        border-color: var(--color-action-hover);
+        background-color: var(--color-action-hover);
       }
     }
   }
@@ -325,8 +323,8 @@ h6,
   left: var(--space-3);
   transform: translateY(-200%);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-white);
-  color: var(--color-black-sinister);
+  background: var(--color-fg);
+  color: var(--color-bg);
 
   &:not(:disabled) {
     &:focus {

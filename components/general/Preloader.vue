@@ -93,8 +93,8 @@ onUnmounted(() => {
   display: grid;
   place-items: center;
   padding: var(--space-6);
-  background: var(--color-black);
-  color: var(--color-white);
+  background: var(--color-preloader-bg);
+  color: var(--color-fg);
   text-align: center;
 
   &__text {

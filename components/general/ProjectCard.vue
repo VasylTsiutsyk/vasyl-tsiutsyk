@@ -74,7 +74,7 @@ const external = computed(() => /^https?:\/\//i.test(props.project.link ?? ''));
   &__media {
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    background-color: #292b25;
+    background-color: var(--color-bg);
 
     img {
       display: block;
@@ -130,7 +130,7 @@ const external = computed(() => /^https?:\/\//i.test(props.project.link ?? ''));
 
     > li {
       border: 1px solid var(--color-border);
-      border-radius: var(--border-radius-32);
+      border-radius: var(--radius-32);
       padding: rem(6) var(--space-3) var(--space-1);
       font-size: var(--text-xs);
       line-height: 1.2;

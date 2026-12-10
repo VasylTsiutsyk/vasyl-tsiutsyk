@@ -57,8 +57,8 @@ const visibleProjects = computed(() => (showAll.value ? props.projects : props.p
   &__intro,
   &__empty {
     max-width: 42rem;
-    color: var(--color-gray);
     font-size: var(--text-lg);
+    color: var(--color-fg-muted);
 
     &:not(:first-child) {
       margin-block-start: var(--space-4);

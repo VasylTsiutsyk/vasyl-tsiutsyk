@@ -65,11 +65,16 @@ $browser-context: 16;
   /* Primary / Secondary */
   --color-primary: var(--color-white-whitest);
 
+  color-scheme: dark;
+
   --color-border: rgb(255 255 255 / 20%);
   --color-border-hover: rgb(255 255 255 / 30%);
   --color-bg: var(--color-black-sinister);
   --color-fg: var(--color-white);
   --color-fg-muted: rgb(255 255 255 / 70%);
+  --color-preloader-bg: var(--color-black);
+  --color-scrollbar: rgb(255 255 255 / 10%);
+  --color-action-hover: var(--color-gray);
 
   /* Transitions */
   --transition-duration: 0.3s;
@@ -87,20 +92,21 @@ $browser-context: 16;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
+  --space-14: 3.5rem;
 
   /* Border Radius */
-  --border-radius-4: 0.25rem;
-  --border-radius-8: 0.5rem;
-  --border-radius-12: 0.75rem;
-  --border-radius-16: 1rem;
-  --border-radius-20: 1.25rem;
-  --border-radius-24: 1.5rem;
-  --border-radius-32: 2rem;
-  --border-radius-36: 2.25rem;
+  --radius-4: 0.25rem;
+  --radius-8: 0.5rem;
+  --radius-12: 0.75rem;
+  --radius-16: 1rem;
+  --radius-20: 1.25rem;
+  --radius-24: 1.5rem;
+  --radius-32: 2rem;
+  --radius-36: 2.25rem;
 
   // Scrollbar
-  --scrollbar-width: 0.5rem;
-  --scrollbar-height: 0.5rem;
+  --scrollbar-width: var(--space-2);
+  --scrollbar-height: var(--space-2);
 
   // Button
   --button-border-width: 1px;
@@ -114,36 +120,32 @@ $browser-context: 16;
   --button-font-weight: 400;
   --button-line-height: 1;
   --button-bg-color: transparent;
-  --button-text-color: var(--color-white);
-
-  // Input
-  --input-border-width: 1px;
-  --input-border-style: solid;
-  --input-border-color: var(--color-white);
-  --input-border-radius: 1.875rem;
-  --input-height: 3rem;
-  --input-padding-x: 1.5rem;
-  --input-padding-y: 0.5rem;
-  --input-font-size: 1.25rem;
-  --input-font-weight: 400;
-  --input-line-height: 1;
-  --input-bg-color: transparent;
-  --input-text-color: var(--color-white);
-
-  // Select
-  --select-border-width: 1px;
-  --select-border-style: solid;
-  --select-border-color: var(--color-black);
-  --select-border-radius: 0.25rem;
-  --select-height: 3rem;
-  --select-padding-x: 1rem;
-  --select-padding-y: 0.5rem;
-  --select-font-size: 1rem;
-  --select-font-weight: 400;
-  --select-line-height: 1;
-  --select-bg-color: var(--color-white);
-  --select-text-color: var(--color-black);
+  --button-text-color: var(--color-fg);
 
   /* Section */
   --section-py: clamp(3.5rem, 6vw, 6rem);
+}
+
+@mixin light-theme {
+  color-scheme: light;
+
+  --color-primary: var(--color-black-sinister);
+  --color-border: rgb(17 18 13 / 20%);
+  --color-border-hover: rgb(17 18 13 / 35%);
+  --color-bg: var(--color-white-whitest);
+  --color-fg: var(--color-black-sinister);
+  --color-fg-muted: rgb(17 18 13 / 75%);
+  --color-preloader-bg: var(--color-white-whitest);
+  --color-scrollbar: rgb(17 18 13 / 20%);
+  --color-action-hover: #35372f;
+}
+
+:root[data-theme='light'] {
+  @include light-theme;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    @include light-theme;
+  }
 }

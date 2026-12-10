@@ -147,7 +147,7 @@ onUnmounted(() => {
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-6);
     font-size: var(--text-sm);
-    color: var(--color-gray);
+    color: var(--color-fg-muted);
   }
 }
 </style>

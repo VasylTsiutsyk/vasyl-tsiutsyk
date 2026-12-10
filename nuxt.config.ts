@@ -1,6 +1,7 @@
 const siteUrl = 'https://vasyltsiutsyk.github.io/vasyl-tsiutsyk/';
 const siteTitle = 'Vasyl Tsiutsyk | HTML/CSS & Vue/Nuxt Frontend Developer';
-const siteDescription = 'Professional, responsive, accessible and semantic HTML/CSS implementation, plus Vue and Nuxt frontend development for agencies and product teams.';
+const siteDescription =
+  'Professional, responsive, accessible and semantic HTML/CSS implementation, plus Vue and Nuxt frontend development for agencies and product teams.';
 const previewImage = `${siteUrl}me.webp`;
 
 export default defineNuxtConfig({
@@ -20,6 +21,13 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       title: siteTitle,
+      script: [
+        {
+          innerHTML:
+            "try{const theme=localStorage.getItem('theme');if(theme==='dark'||theme==='light')document.documentElement.dataset.theme=theme}catch{}",
+          tagPosition: 'head',
+        },
+      ],
       meta: [
         { name: 'description', content: siteDescription },
         { name: 'author', content: 'Vasyl Tsiutsyk' },

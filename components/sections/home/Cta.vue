@@ -54,6 +54,12 @@ import { SOCIAL_LINKS } from '~/constants/social';
     padding-block: var(--section-py);
   }
 
+  &__eyebrow {
+    &:not(:last-child) {
+      margin-block-end: var(--space-2);
+    }
+  }
+
   &__title {
     max-width: 17ch;
   }

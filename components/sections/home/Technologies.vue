@@ -50,6 +50,12 @@ const technologyGroups = [
     padding-block: var(--section-py);
   }
 
+  &__eyebrow {
+    &:not(:last-child) {
+      margin-block-end: var(--space-2);
+    }
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

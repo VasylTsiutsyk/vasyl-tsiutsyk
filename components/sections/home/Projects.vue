@@ -54,6 +54,12 @@ const visibleProjects = computed(() => (showAll.value ? props.projects : props.p
     padding-block: var(--section-py);
   }
 
+  &__eyebrow {
+    &:not(:last-child) {
+      margin-block-end: var(--space-2);
+    }
+  }
+
   &__intro,
   &__empty {
     max-width: 42rem;

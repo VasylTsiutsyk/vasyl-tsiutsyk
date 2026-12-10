@@ -91,6 +91,12 @@ onUnmounted(() => {
     padding-block: var(--section-py);
   }
 
+  &__eyebrow {
+    &:not(:last-child) {
+      margin-block-end: var(--space-2);
+    }
+  }
+
   &__title {
     display: flex;
     flex-wrap: wrap;

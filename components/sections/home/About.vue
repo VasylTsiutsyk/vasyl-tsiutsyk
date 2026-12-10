@@ -133,6 +133,12 @@ const resumeUrl = `${useRuntimeConfig().app.baseURL}vasyl-tsiutsyk-resume.pdf`;
     padding-block: var(--section-py);
   }
 
+  &__eyebrow {
+    &:not(:last-child) {
+      margin-block-end: var(--space-2);
+    }
+  }
+
   &__intro {
     max-width: 42rem;
     font-size: var(--text-lg);

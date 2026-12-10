@@ -37,7 +37,7 @@
   position: sticky;
   z-index: 99;
   top: 0;
-  border-bottom: 1px solid var(--color-gray-blur);
+  border-bottom: 1px solid var(--color-border);
   background-color: var(--color-black-sinister);
   color: var(--color-white);
   overflow: hidden;

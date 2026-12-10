@@ -108,7 +108,7 @@ onUnmounted(() => {
 
 .section-stats {
   position: relative;
-  border-block: 1px solid var(--color-gray-blur);
+  border-block: 1px solid var(--color-border);
   overflow: hidden;
 
   &__wrap {

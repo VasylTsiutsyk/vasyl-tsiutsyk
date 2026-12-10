@@ -26,7 +26,7 @@ onMounted(() => {
   --footer-padding-y: 1.5rem;
 
   overflow: hidden;
-  border-top: rem(1) solid var(--color-gray-blur);
+  border-top: rem(1) solid var(--color-border);
   font-family: var(--font-family-source-sans-pro);
 
   &__wrap {

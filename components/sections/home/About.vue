@@ -105,11 +105,11 @@ const resumeUrl = `${useRuntimeConfig().app.baseURL}vasyl-tsiutsyk-resume.pdf`;
     display: grid;
     grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr);
     gap: var(--space-3) var(--space-8);
-    border-top: 1px solid var(--color-gray-blur);
+    border-top: 1px solid var(--color-border);
     padding-block: var(--space-6);
 
     &:last-child {
-      border-bottom: 1px solid var(--color-gray-blur);
+      border-bottom: 1px solid var(--color-border);
     }
 
     @include respond-below(sm) {

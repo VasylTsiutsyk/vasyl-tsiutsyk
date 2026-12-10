@@ -19,10 +19,19 @@ defineProps<{
 </script>
 
 <style lang="scss" scoped>
+@use '@/assets/styles/base/mixins' as *;
+@use '@/assets/styles/base/functions' as *;
+
 .service-card {
   display: block;
-  border: 1px solid var(--color-gray-blur);
+  border: 1px solid var(--color-border);
   padding: clamp(var(--space-5), 3vw, var(--space-8));
+  overflow: hidden;
+  transition: border-color var(--transition-duration);
+
+  @include hover {
+    border-color: var(--color-border-hover);
+  }
 
   &__number {
     color: var(--color-fg-muted);

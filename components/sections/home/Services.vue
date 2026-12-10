@@ -85,7 +85,7 @@ const serviceCards = [
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: var(--space-6);
-    border-top: 1px solid var(--color-gray-blur);
+    border-top: 1px solid var(--color-border);
     padding-block-start: var(--space-8);
 
     &:not(:first-child) {

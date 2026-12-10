@@ -1,17 +1,24 @@
 <template>
   <main id="main-content">
     <HeroSection />
+
     <StatsSection />
+
     <ProjectsSection :projects="sortedProjects" />
+
     <ServicesSection />
+
     <TechnologiesSection />
+
     <AboutSection />
+
     <CtaSection />
   </main>
 </template>
 
 <script setup lang="ts">
 import type { PortfolioProject } from '~/types/project';
+
 import HeroSection from '~/components/sections/home/Hero.vue';
 import ProjectsSection from '~/components/sections/home/Projects.vue';
 import StatsSection from '~/components/sections/home/Stats.vue';
@@ -24,7 +31,7 @@ const { data: projects } = await useFetch<PortfolioProject[]>('/api/projects', {
   default: () => [],
 });
 
-const sortedProjects = computed(() => [...projects.value].sort((a, b) =>
-  (a.priority ?? Number.MAX_SAFE_INTEGER) - (b.priority ?? Number.MAX_SAFE_INTEGER),
-));
+const sortedProjects = computed(() =>
+  [...projects.value].sort((a, b) => (a.priority ?? Number.MAX_SAFE_INTEGER) - (b.priority ?? Number.MAX_SAFE_INTEGER)),
+);
 </script>

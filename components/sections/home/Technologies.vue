@@ -65,7 +65,7 @@ const technologyGroups = [
   }
 
   &__group {
-    border-top: 1px solid var(--color-gray-blur);
+    border-top: 1px solid var(--color-border);
     padding-block-start: var(--space-6);
   }
 
@@ -84,7 +84,7 @@ const technologyGroups = [
   }
 
   &__item {
-    border: 1px solid var(--color-gray-blur);
+    border: 1px solid var(--color-border);
     border-radius: var(--border-radius-4);
     padding: var(--space-2) var(--space-3);
     color: var(--color-fg-muted);

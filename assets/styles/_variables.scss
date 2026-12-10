@@ -65,6 +65,8 @@ $browser-context: 16;
   /* Primary / Secondary */
   --color-primary: var(--color-white-whitest);
 
+  --color-border: rgb(255 255 255 / 20%);
+  --color-border-hover: rgb(255 255 255 / 30%);
   --color-bg: var(--color-black-sinister);
   --color-fg: var(--color-white);
   --color-fg-muted: rgb(255 255 255 / 70%);

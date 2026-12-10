@@ -121,7 +121,7 @@ const external = computed(() => /^https?:\/\//i.test(props.project.link ?? ''));
     }
 
     > li {
-      border: 1px solid var(--color-gray-blur);
+      border: 1px solid var(--color-border);
       border-radius: var(--border-radius-32);
       padding: rem(6) var(--space-3) var(--space-1);
       font-size: var(--text-xs);

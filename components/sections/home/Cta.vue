@@ -47,7 +47,7 @@ import { SOCIAL_LINKS } from '~/constants/social';
 
 .section-cta {
   position: relative;
-  border-top: 1px solid var(--color-gray-blur);
+  border-top: 1px solid var(--color-border);
   overflow: hidden;
 
   &__wrap {

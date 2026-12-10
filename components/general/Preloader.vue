@@ -92,7 +92,7 @@ onUnmounted(() => {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: var(--space-6);
   background: var(--color-black);
   color: var(--color-white);
   text-align: center;
@@ -106,6 +106,7 @@ onUnmounted(() => {
 .preloader-fade-leave-active {
   transition: opacity 0.4s ease;
 }
+
 .preloader-fade-leave-to {
   opacity: 0;
 }
@@ -114,6 +115,7 @@ onUnmounted(() => {
   .preloader {
     display: none;
   }
+
   .preloader-fade-leave-active {
     transition: none;
   }

@@ -1,5 +1,5 @@
 export default defineNuxtPlugin(() => {
-  if (!import.meta.prod || window.location.hostname !== 'vasyltsiutsyk.github.io') return;
+  if (!import.meta.env.PROD || window.location.hostname !== 'vasyltsiutsyk.github.io') return;
 
   const gId = 'G-FPMV8FZTB4';
   const script = document.createElement('script');
